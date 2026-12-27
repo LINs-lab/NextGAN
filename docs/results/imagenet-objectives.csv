@@ -1,0 +1,174 @@
+generator,method,step,reference,fid_50k,series
+JiT-B,NextGAN (adversarial form),0,JiT,309.316467,shared_initialization
+JiT-B,NextGAN (adversarial form),2000,JiT,15.396255,original
+JiT-B,NextGAN (adversarial form),4000,JiT,6.823633,original
+JiT-B,NextGAN (adversarial form),6000,JiT,5.948365,original
+JiT-B,NextGAN (adversarial form),8000,JiT,5.633657,original
+JiT-B,NextGAN (adversarial form),10000,JiT,5.238797,original
+JiT-B,NextGAN (adversarial form),12000,JiT,4.948693,original
+JiT-B,NextGAN (adversarial form),14000,JiT,4.712895,original
+JiT-B,NextGAN (adversarial form),16000,JiT,4.39133,original
+JiT-B,NextGAN (adversarial form),18000,JiT,4.209931,original
+JiT-B,NextGAN (adversarial form),20000,JiT,4.095736,original
+JiT-B,NextGAN (adversarial form),22000,JiT,4.001191,original
+JiT-B,NextGAN (adversarial form),24000,JiT,3.913157,original
+JiT-B,NextGAN (adversarial form),26000,JiT,3.919995,original
+JiT-B,NextGAN (adversarial form),28000,JiT,3.841141,original
+JiT-B,NextGAN (adversarial form),30000,JiT,3.691523,original
+JiT-B,NextGAN (adversarial form),32000,JiT,3.778192,original
+JiT-B,NextGAN (adversarial form),34000,JiT,3.483334,original
+JiT-B,NextGAN (adversarial form),36000,JiT,3.42721,original
+JiT-B,NextGAN (adversarial form),38000,JiT,3.47007,original
+JiT-B,NextGAN (adversarial form),40000,JiT,3.438431,original
+JiT-B,NextGAN (adversarial form),42000,JiT,3.388661,original
+JiT-B,NextGAN (adversarial form),44000,JiT,3.405806,original
+JiT-B,NextGAN (adversarial form),46000,JiT,3.436951,original
+JiT-B,NextGAN (adversarial form),48000,JiT,3.285121,original
+JiT-B,NextGAN (adversarial form),50000,JiT,3.314906,original
+JiT-B,GAN,0,JiT,309.316467,shared_initialization
+JiT-B,GAN,2000,JiT,12.756883,original
+JiT-B,GAN,4000,JiT,8.014285,original
+JiT-B,GAN,6000,JiT,7.576757,original
+JiT-B,GAN,8000,JiT,7.027715,original
+JiT-B,GAN,10000,JiT,6.843085,original
+JiT-B,GAN,12000,JiT,6.569041,original
+JiT-B,GAN,14000,JiT,6.550547,original
+JiT-B,GAN,16000,JiT,6.439912,original
+JiT-B,GAN,18000,JiT,6.616175,original
+JiT-B,GAN,20000,JiT,6.575814,original
+JiT-B,GAN,22000,JiT,6.422996,original
+JiT-B,GAN,24000,JiT,6.182129,original
+JiT-B,GAN,26000,JiT,6.021032,original
+JiT-B,GAN,28000,JiT,5.877458,original
+JiT-B,GAN,30000,JiT,5.906168,original
+JiT-B,GAN,32000,JiT,5.83135,original
+JiT-B,GAN,34000,JiT,5.774302,original
+JiT-B,GAN,36000,JiT,5.760616,original
+JiT-B,GAN,38000,JiT,5.899324,original
+JiT-B,GAN,40000,JiT,5.737402,original
+JiT-B,GAN,42000,JiT,5.828644,original
+JiT-B,GAN,44000,JiT,5.85556,original
+JiT-B,GAN,46000,JiT,5.645525,original
+JiT-B,GAN,48000,JiT,5.680972,original
+JiT-B,GAN,50000,JiT,5.644214,original
+JiT-B,WGAN (no GP),0,JiT,312.528015,shared_initialization
+JiT-B,WGAN (no GP),2000,JiT,51.082745,original
+JiT-B,WGAN (no GP),4000,JiT,41.130947,original
+JiT-B,WGAN (no GP),6000,JiT,30.191345,original
+JiT-B,WGAN (no GP),8000,JiT,24.265772,original
+JiT-B,WGAN (no GP),10000,JiT,23.547697,original
+JiT-B,WGAN (no GP),12000,JiT,21.367201,original
+JiT-B,WGAN (no GP),14000,JiT,20.946856,original
+JiT-B,WGAN (no GP),16000,JiT,21.357555,original
+JiT-B,WGAN (no GP),18000,JiT,23.690123,original
+JiT-B,WGAN (no GP),20000,JiT,17.53875,original
+JiT-B,WGAN (no GP),22000,JiT,20.120096,original
+JiT-B,WGAN (no GP),24000,JiT,19.432978,original
+JiT-B,WGAN (no GP),26000,JiT,22.693235,original
+JiT-B,WGAN (no GP),28000,JiT,17.992525,original
+JiT-B,WGAN (no GP),30000,JiT,19.301147,original
+JiT-B,WGAN (no GP),32000,JiT,19.400414,original
+JiT-B,WGAN (no GP),34000,JiT,18.488981,original
+JiT-B,WGAN (no GP),36000,JiT,20.063332,original
+JiT-B,WGAN (no GP),38000,JiT,19.80081,original
+JiT-B,WGAN (no GP),40000,JiT,17.32181,original
+JiT-B,WGAN (no GP),42000,JiT,17.12438,original
+JiT-B,WGAN (no GP),44000,JiT,17.152651,original
+JiT-B,WGAN (no GP),46000,JiT,18.695841,original
+JiT-B,WGAN (no GP),48000,JiT,19.395176,original
+JiT-B,WGAN (no GP),50000,JiT,17.12961,original
+JiT-B,TBSM GAN corner,0,JiT,312.528015,replay_111005
+JiT-B,TBSM GAN corner,250,JiT,27.488087,replay_111005
+JiT-B,TBSM GAN corner,500,JiT,18.797943,replay_111005
+JiT-B,TBSM GAN corner,750,JiT,17.220543,replay_111005
+JiT-B,TBSM GAN corner,1000,JiT,16.377831,replay_111005
+JiT-B,TBSM GAN corner,1250,JiT,16.040167,replay_111005
+JiT-B,TBSM GAN corner,1500,JiT,15.460204,replay_111005
+JiT-B,TBSM GAN corner,1750,JiT,15.221909,replay_111005
+JiT-B,TBSM GAN corner,2000,JiT,16.255785,replay_111005
+JiT-B,TBSM GAN corner,2250,JiT,15.930071,replay_111005
+JiT-B,TBSM GAN corner,2500,JiT,16.136976,replay_111005
+JiT-B,TBSM GAN corner,4000,JiT,18.096233,original
+JiT-B,TBSM GAN corner,6000,JiT,20.6763,original
+JiT-B,TBSM GAN corner,8000,JiT,21.453878,original
+JiT-B,TBSM GAN corner,10000,JiT,23.837439,original
+JiT-B,TBSM GAN corner,12000,JiT,24.683306,original
+JiT-B,TBSM GAN corner,14000,JiT,24.452711,original
+JiT-B,TBSM GAN corner,16000,JiT,25.488619,original
+JiT-B,TBSM GAN corner,18000,JiT,26.118053,original
+JiT-B,TBSM GAN corner,20000,JiT,26.885738,original
+JiT-B,TBSM GAN corner,22000,JiT,26.899679,original
+JiT-B,TBSM GAN corner,24000,JiT,27.04657,original
+JiT-B,TBSM GAN corner,26000,JiT,27.11504,original
+JiT-B,TBSM GAN corner,28000,JiT,27.513617,original
+JiT-B,TBSM GAN corner,30000,JiT,27.389059,original
+JiT-B,TBSM GAN corner,32000,JiT,27.781902,original
+JiT-B,TBSM GAN corner,34000,JiT,27.578754,original
+JiT-B,TBSM GAN corner,36000,JiT,28.171213,original
+JiT-B,TBSM GAN corner,38000,JiT,28.945633,original
+JiT-B,TBSM GAN corner,40000,JiT,27.94894,original
+JiT-B,TBSM GAN corner,42000,JiT,28.87673,original
+JiT-B,TBSM GAN corner,44000,JiT,29.029642,original
+JiT-B,TBSM GAN corner,46000,JiT,28.97773,original
+JiT-B,TBSM GAN corner,48000,JiT,29.453989,original
+JiT-B,TBSM GAN corner,50000,JiT,28.694857,original
+DiT-XL/1,NextGAN,0,ADM,268.977448,independent_early
+DiT-XL/1,NextGAN,500,ADM,204.599213,independent_early
+DiT-XL/1,NextGAN,1000,ADM,81.636322,independent_early
+DiT-XL/1,NextGAN,1500,ADM,15.82054,independent_early
+DiT-XL/1,NextGAN,2000,ADM,8.797131,independent_early
+DiT-XL/1,NextGAN,2500,ADM,7.986156,independent_early
+DiT-XL/1,NextGAN,3000,ADM,7.464981,independent_early
+DiT-XL/1,NextGAN,3500,ADM,6.535655,independent_early
+DiT-XL/1,NextGAN,4000,ADM,5.944281,independent_early
+DiT-XL/1,NextGAN,4500,ADM,5.424001,independent_early
+DiT-XL/1,NextGAN,5000,ADM,4.156069,original_main
+DiT-XL/1,NextGAN,10000,ADM,2.513961,original_main
+DiT-XL/1,NextGAN,15000,ADM,2.052148,original_main
+DiT-XL/1,NextGAN,20000,ADM,1.601705,original_main
+DiT-XL/1,NextGAN,25000,ADM,1.431211,original_main
+DiT-XL/1,NextGAN,30000,ADM,1.479817,original_main
+DiT-XL/1,NextGAN,35000,ADM,1.387386,original_main
+DiT-XL/1,NextGAN,40000,ADM,1.372478,original_main
+DiT-XL/1,NextGAN,45000,ADM,1.386223,original_main
+DiT-XL/1,NextGAN,50000,ADM,1.334843,original_main
+DiT-XL/1,TBSM GAN corner (v),0,ADM,268.961151,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),500,ADM,212.347961,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),1000,ADM,100.179138,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),1500,ADM,20.761179,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),2000,ADM,8.566493,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),2500,ADM,6.916544,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),3000,ADM,6.024065,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),3500,ADM,4.902743,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),4000,ADM,4.238112,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),4500,ADM,4.226872,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),5000,ADM,4.003579,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),10000,ADM,5.682492,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),15000,ADM,6.79577,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),20000,ADM,8.586317,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),25000,ADM,9.685282,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),30000,ADM,10.481206,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),35000,ADM,10.869357,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),40000,ADM,10.775236,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),45000,ADM,10.542387,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (v),50000,ADM,10.794217,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),0,ADM,268.979767,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),500,ADM,239.24614,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),1000,ADM,312.187408,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),1500,ADM,350.134369,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),2000,ADM,294.840759,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),2500,ADM,301.776642,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),3000,ADM,298.377777,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),3500,ADM,277.888214,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),4000,ADM,260.659637,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),4500,ADM,254.037292,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),5000,ADM,246.367035,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),10000,ADM,326.436859,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),15000,ADM,457.492889,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),20000,ADM,469.141785,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),25000,ADM,403.356628,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),30000,ADM,477.553284,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),35000,ADM,419.102081,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),40000,ADM,387.250977,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),45000,ADM,546.737976,continuous_paper_shared_field
+DiT-XL/1,TBSM GAN corner (grad u),50000,ADM,350.367035,continuous_paper_shared_field

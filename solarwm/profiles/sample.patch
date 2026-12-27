@@ -1,0 +1,49 @@
+--- a/src/solarwm/backends/minimax_h3/config.py
++++ b/src/solarwm/backends/minimax_h3/config.py
+@@ -463,8 +463,8 @@
+         raise ConfigurationError("inference.length_policy must be fixed or source")
+     full_length = length_policy == "source"
+     if full_length:
+-        if action != "infer" or config.get("train", {}).get("stage") != "stage2":
+-            raise ConfigurationError("Source-length inference is only supported for H3 Stage2 SGF")
++        if action != "infer" or not is_sgf_stage(config.get("train", {}).get("stage")):
++            raise ConfigurationError("Source-length inference is only supported for H3 SGF stages")
+         for key in ("plan", "work_dir", "dataset_root"):
+             _nonempty_path(inference, key, "inference")
+         if inference.get("fps_policy") != "source":
+--- a/src/solarwm/backends/minimax_h3/full_inference.py
++++ b/src/solarwm/backends/minimax_h3/full_inference.py
+@@ -1,4 +1,4 @@
+-"""Bucket-native, source-length H3 Stage2 SGF evaluation with SP8.
++"""Bucket-native, source-length H3 SGF evaluation with SP8.
+
+ Preparation encodes only the caption/first-image condition. Generation uses
+ the existing student raw-KV W6 sampler and the official H3 temporal VAE.
+@@ -275,6 +275,16 @@
+     return dict(sampled_frames=story_indices, mean_pixel_value=luminance)
+
+
++def source_checkpoint_spec(args):
++    """Load the declared causal checkpoint without relabeling a NextGAN model."""
++    from .stages import is_sgf_stage
++
++    stage = args.config["train"]["stage"]
++    if not is_sgf_stage(stage):
++        raise ValueError("Source-length inference requires a causal H3 SGF checkpoint")
++    return dict(path=args.checkpoint, stage=stage, weight_source=args.weight_source)
++
++
+ def generate(args):
+     import torch
+     import torch.distributed as dist
+@@ -301,9 +311,7 @@
+     modules = load_transformer(cfg["model"], device=device)
+     base = _base_model_load_receipt(cfg["model"], modules.transformer)
+     model, lora = inject_h3_lora(modules.transformer, cfg["model"]["adapter"], base_identity=base)
+-    weights_id = load_initial_weights(
+-        dict(path=args.checkpoint, stage="stage2", weight_source=args.weight_source), lora
+-    )
++    weights_id = load_initial_weights(source_checkpoint_spec(args), lora)
+     step = int(weights_id.rsplit("step=", 1)[1])
+     if step != args.expected_step:
+         raise ValueError(f"Expected checkpoint step {args.expected_step}, found {step}")

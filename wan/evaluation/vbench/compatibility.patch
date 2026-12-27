@@ -1,0 +1,321 @@
+--- a/vbench/__init__.py
++++ b/vbench/__init__.py
+@@ -144,20 +144,33 @@
+         else:
+             full_info_list = load_json(self.full_info_dir)
+-            video_names = os.listdir(videos_path)
+-            postfix = Path(video_names[0]).suffix
+             for prompt_dict in full_info_list:
+                 # if the prompt belongs to any dimension we want to evaluate
+                 if set(dimension_list) & set(prompt_dict["dimension"]): 
+-                    prompt = prompt_dict['prompt_en']
+-                    prompt_dict['video_list'] = []
+-                    for i in range(5): # video index for the same prompt
+-                        intended_video_name = f'{prompt}{special_str}-{str(i)}{postfix}'
+-                        if intended_video_name in video_names: # if the video exists
++                    if prompt_dict.get('video_list'):
++                        prompt_dict['video_list'] = [
++                            path if os.path.isabs(path) else os.path.join(videos_path, path)
++                            for path in prompt_dict['video_list']
++                        ]
++                        missing_paths = [
++                            path for path in prompt_dict['video_list']
++                            if not os.path.isfile(path)
++                        ]
++                        if missing_paths:
++                            raise FileNotFoundError(
++                                f'Missing benchmark videos for {prompt_dict["prompt_en"]}: '
++                                f'{missing_paths[:3]}'
++                            )
++                    else:
++                        prompt = prompt_dict['prompt_en']
++                        prompt_dict['video_list'] = []
++                        for i in range(5): # video index for the same prompt
++                            intended_video_name = f'{prompt}{special_str}-{str(i)}.mp4'
+                             intended_video_path = os.path.join(videos_path, intended_video_name)
+-                            prompt_dict['video_list'].append(intended_video_path)
+-                            if verbose:
+-                                print0(f'Successfully found video: {intended_video_name}')
+-                        else:
+-                            print0(f'WARNING!!! This required video is not found! Missing benchmark videos can lead to unfair evaluation result. The missing video is: {intended_video_name}')
++                            if os.path.isfile(intended_video_path):
++                                prompt_dict['video_list'].append(intended_video_path)
++                                if verbose:
++                                    print0(f'Successfully found video: {intended_video_name}')
++                            else:
++                                print0(f'WARNING!!! Missing benchmark video: {intended_video_name}')
+                     cur_full_info_list.append(prompt_dict)
+ 
+--- a/vbench/aesthetic_quality.py
++++ b/vbench/aesthetic_quality.py
+@@ -33,6 +33,19 @@
+             print(f'urlretrieve failed: {e}, trying wget')
+             subprocess.run(['wget', '-O', path_to_model, url_model], check=True)
+-    m = nn.Linear(768, 1)
+     s = torch.load(path_to_model, map_location="cpu")
++    # The original LAION checkpoint is a single 768->1 linear layer.  The
++    # mirrored checkpoint used for offline runs is the released MLP variant
++    # (1024->128->64->16->1); construct the matching module from its keys.
++    if "weight" in s and "bias" in s:
++        m = nn.Linear(768, 1)
++    elif "layers.0.weight" in s:
++        m = nn.Sequential(
++            nn.Linear(768, 1024), nn.Dropout(0.2), nn.Linear(1024, 128),
++            nn.Dropout(0.2), nn.Linear(128, 64), nn.Dropout(0.1),
++            nn.Linear(64, 16), nn.Linear(16, 1),
++        )
++        s = {k.removeprefix("layers."): v for k, v in s.items()}
++    else:
++        raise RuntimeError(f"Unsupported aesthetic checkpoint keys: {sorted(s)}")
+     m.load_state_dict(s)
+     m.eval()
+@@ -91,3 +104,2 @@
+         all_results = sum([d['video_results'] for d in video_results]) / len(video_results)
+     return all_results, video_results
+-    
+\ No newline at end of file
+--- a/vbench/launch/evaluate.py
++++ b/vbench/launch/evaluate.py
+@@ -114,5 +114,9 @@
+     print0(f'start evaluation')
+ 
+-    current_time = datetime.now().strftime('%Y-%m-%d-%H:%M:%S')
++    # All ranks must use exactly the same output name, including when startup
++    # crosses a wall-clock second boundary.
++    current_time = [datetime.now().strftime('%Y-%m-%d-%H:%M:%S') if torch.distributed.get_rank() == 0 else None]
++    torch.distributed.broadcast_object_list(current_time, src=0)
++    current_time = current_time[0]
+ 
+     kwargs = {}
+--- a/vbench/multiple_objects.py
++++ b/vbench/multiple_objects.py
+@@ -30,8 +30,15 @@
+         for frame in image_arrays:
+             ret = model.run_caption_tensor(frame)
+-            if len(ret[0])>0:
+-                pred.append(set(ret[0][0][2]))
+-            else:
+-                pred.append(set([]))
++            # Each tuple now contains the class for one detection.  The old
++            # code inspected only the first tuple, so a frame could never
++            # satisfy a two-object query after the GRiT tuple-alignment fix.
++            frame_objects = set()
++            for detection in ret[0]:
++                labels = detection[2]
++                if isinstance(labels, str):
++                    frame_objects.add(labels)
++                else:
++                    frame_objects.update(labels)
++            pred.append(frame_objects)
+     return pred
+ 
+--- a/vbench/object_class.py
++++ b/vbench/object_class.py
+@@ -29,8 +29,12 @@
+     with torch.no_grad():
+         for frame in image_arrays:
+-            try:
+-                pred.append(set(model.run_caption_tensor(frame)[0][0][2]))
+-            except:
+-                pred.append(set())
++            frame_objects = set()
++            for detection in model.run_caption_tensor(frame)[0]:
++                labels = detection[2]
++                if isinstance(labels, str):
++                    frame_objects.add(labels)
++                else:
++                    frame_objects.update(labels)
++            pred.append(frame_objects)
+     return pred
+ 
+--- a/vbench/subject_consistency.py
++++ b/vbench/subject_consistency.py
+@@ -70,6 +70,22 @@
+ 
+ 
++def load_dino_model(submodules_list):
++    # DINO's hubconf ignores the VBench `path` keyword and otherwise downloads
++    # pretrained weights into TORCH_HOME, even when source='local'.
++    options = dict(submodules_list)
++    options.pop('read_frame', None)
++    checkpoint = options.pop('path', None)
++    if checkpoint is None:
++        return torch.hub.load(**options)
++    if not os.path.isfile(checkpoint):
++        raise FileNotFoundError(checkpoint)
++    model = torch.hub.load(**options, pretrained=False)
++    state = torch.load(checkpoint, map_location='cpu', weights_only=True)
++    model.load_state_dict(state, strict=True)
++    return model
++
++
+ def compute_subject_consistency(json_dir, device, submodules_list, **kwargs):
+-    dino_model = torch.hub.load(**submodules_list).to(device)
++    dino_model = load_dino_model(submodules_list).to(device)
+     read_frame = submodules_list['read_frame']
+     logger.info("Initialize DINO success")
+--- a/vbench/third_party/ViCLIP/simple_tokenizer.py
++++ b/vbench/third_party/ViCLIP/simple_tokenizer.py
+@@ -2,5 +2,4 @@
+ import html
+ import os
+-import subprocess
+ from functools import lru_cache
+ import ftfy
+@@ -11,7 +10,8 @@
+     tokenizer_file = os.path.join(CACHE_DIR, "ViCLIP/bpe_simple_vocab_16e6.txt.gz")
+     if not os.path.exists(tokenizer_file):
+-        print(f'Downloading ViCLIP tokenizer to {tokenizer_file}')
+-        wget_command = ['wget', 'https://raw.githubusercontent.com/openai/CLIP/main/clip/bpe_simple_vocab_16e6.txt.gz', '-P', os.path.dirname(tokenizer_file)]
+-        subprocess.run(wget_command)
++        raise FileNotFoundError(
++            f'Missing offline ViCLIP tokenizer: {tokenizer_file}. '
++            'Run scripts/setup_vbench_offline.sh on login01.'
++        )
+     return tokenizer_file
+ 
+--- a/vbench/third_party/amt/utils/build_utils.py
++++ b/vbench/third_party/amt/utils/build_utils.py
+@@ -1,3 +1,4 @@
+ import importlib
++import importlib.util
+ import os
+ import sys
+@@ -7,6 +8,21 @@
+ 
+ def base_build_fn(module, cls, params):
+-    return getattr(importlib.import_module(
+-                    module, package=None), cls)(**params)
++    try:
++        target = importlib.import_module(module, package=None)
++    except ModuleNotFoundError:
++        # Upstream AMT names this source file ``AMT-S.py``.  The hyphen is
++        # valid in a filename but not in a Python import path.
++        if module.endswith(".AMT-S"):
++            package_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++            path = os.path.join(package_dir, "networks", "AMT-S.py")
++            spec = importlib.util.spec_from_file_location("networks.AMT_S", path)
++            if spec is None or spec.loader is None:
++                raise
++            target = importlib.util.module_from_spec(spec)
++            sys.modules[spec.name] = target
++            spec.loader.exec_module(target)
++        else:
++            raise
++    return getattr(target, cls)(**params)
+ 
+ 
+--- a/vbench/third_party/grit_src/grit/modeling/roi_heads/grit_roi_heads.py
++++ b/vbench/third_party/grit_src/grit/modeling/roi_heads/grit_roi_heads.py
+@@ -1,3 +1,4 @@
+ import math
++import os
+ import torch
+ from typing import Dict, List, Optional, Tuple, Union
+@@ -17,4 +18,5 @@
+ from ..text.load_text_token import LoadTextTokens
+ from transformers import BertTokenizer
++from vbench.utils import CACHE_DIR
+ 
+ from vbench.third_party.grit_src.grit.data.custom_dataset_mapper import ObjDescription
+@@ -49,5 +51,17 @@
+         self.beam_size = beam_size
+ 
+-        tokenizer = BertTokenizer.from_pretrained('bert-base-uncased', do_lower_case=True)
++        # The compute nodes run with TRANSFORMERS_OFFLINE=1.  In this setup a
++        # missing bert-base-uncased cache can silently yield a special-token
++        # only fast tokenizer (vocab_size=5), which makes every GRiT caption
++        # decode to an empty string.  Prefer the explicitly staged VBench
++        # tokenizer when present, while retaining the upstream fallback.
++        tokenizer_path = os.path.join(CACHE_DIR, 'bert-base-uncased')
++        if not os.path.isfile(os.path.join(tokenizer_path, 'vocab.txt')):
++            tokenizer_path = 'bert-base-uncased'
++        tokenizer = BertTokenizer.from_pretrained(
++            tokenizer_path,
++            do_lower_case=True,
++            local_files_only=tokenizer_path != 'bert-base-uncased',
++        )
+         self.tokenizer = tokenizer
+ 
+--- a/vbench/third_party/grit_src/image_dense_captions.py
++++ b/vbench/third_party/grit_src/image_dense_captions.py
+@@ -62,5 +62,10 @@
+     for i in range(len(object_description)):
+         # new_caption += (object_description[i] + ": " + str([int(a) for a in boxes[i].tensor.cpu().detach().numpy()[0]])) + "; "
+-        new_caption.append((object_description[i], [int(a) for a in boxes[i].tensor.cpu().detach().numpy()[0]], object_type))
++        # Keep the object type aligned with the corresponding box.  The
++        # previous code returned the whole ObjDescription for every box,
++        # making downstream ``cap_det[2][0]`` invalid and preventing GRiT
++        # object/color matching.
++        object_type_i = object_type.data[i] if hasattr(object_type, 'data') else object_type[i]
++        new_caption.append((object_description[i], [int(a) for a in boxes[i].tensor.cpu().detach().numpy()[0]], [object_type_i]))
+     return new_caption
+ 
+@@ -86,5 +91,15 @@
+ 
+ def get_parser(device, model_weight=f"{CACHE_DIR}/grit_model/grit_b_densecap_objectdet.pth"):
+-    arg_dict = {'config_file': f"{CUR_DIR}/configs/GRiT_B_DenseCap_ObjectDet.yaml", 'cpu': False, 'confidence_threshold': 0.5, 'test_task': 'DenseCap', 'opts': ["MODEL.WEIGHTS", model_weight]}
++    arg_dict = {
++        'config_file': f"{CUR_DIR}/configs/GRiT_B_DenseCap_ObjectDet.yaml",
++        'cpu': False,
++        'confidence_threshold': 0.5,
++        'test_task': 'DenseCap',
++        # The upstream config defaults to the unqualified string ``cuda``,
++        # which sends every in-process evaluator replica to GPU 0. Preserve
++        # the worker's explicit cuda:N assignment so 8-GPU VBench actually
++        # runs one GRiT replica per GPU.
++        'opts': ["MODEL.WEIGHTS", model_weight, "MODEL.DEVICE", str(device)],
++    }
+     if device.type == "cpu":
+         arg_dict["cpu"] = True
+--- a/vbench/third_party/tag2Text/med.py
++++ b/vbench/third_party/tag2Text/med.py
+@@ -37,6 +37,8 @@
+     TokenClassifierOutput,
+ )
+-from transformers.modeling_utils import (
+-    PreTrainedModel,
++from transformers.modeling_utils import PreTrainedModel
++from transformers.generation import GenerationMixin
++# These helpers moved out of modeling_utils in newer Transformers releases.
++from transformers.pytorch_utils import (
+     apply_chunking_to_forward,
+     find_pruneable_heads_and_indices,
+@@ -885,5 +887,5 @@
+ 
+ 
+-class BertLMHeadModel(BertPreTrainedModel):
++class BertLMHeadModel(BertPreTrainedModel, GenerationMixin):
+ 
+     _keys_to_ignore_on_load_unexpected = [r"pooler"]
+@@ -1034,4 +1036,2 @@
+             reordered_past += (tuple(past_state.index_select(0, beam_idx) for past_state in layer_past),)
+         return reordered_past
+-
+-
+--- a/vbench/third_party/tag2Text/tag2text.py
++++ b/vbench/third_party/tag2Text/tag2text.py
+@@ -17,4 +17,5 @@
+ import os
+ CUR_DIR = os.path.dirname(os.path.abspath(__file__))
++from vbench.utils import CACHE_DIR
+ from urllib.parse import urlparse
+ from timm.models.hub import download_cached_file
+@@ -98,5 +99,6 @@
+         q2l_config = BertConfig.from_json_file(f'{CUR_DIR}/q2l_config.json')
+         q2l_config.encoder_width = vision_width
+-        self.vision_multi = BertModel.from_pretrained('bert-base-uncased',config=q2l_config, add_pooling_layer=False)
++        bert_path = os.path.join(CACHE_DIR, 'bert-base-uncased')
++        self.vision_multi = BertModel.from_pretrained(bert_path, config=q2l_config, add_pooling_layer=False)
+         self.vision_multi.resize_token_embeddings(len(self.tokenizer)) 
+         self.label_embed = nn.Embedding(self.num_class, q2l_config.hidden_size)
+@@ -328,5 +330,8 @@
+ 
+ def init_tokenizer():
+-    tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
++    tokenizer = BertTokenizer.from_pretrained(
++        os.path.join(CACHE_DIR, 'bert-base-uncased'),
++        local_files_only=True,
++    )
+     tokenizer.add_special_tokens({'bos_token':'[DEC]'})
+     tokenizer.add_special_tokens({'additional_special_tokens':['[ENC]']})       

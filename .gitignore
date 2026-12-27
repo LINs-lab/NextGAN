@@ -57,6 +57,10 @@ outputs/
 runs/
 wandb/
 tmp/
+reports/
+/downloads/
+/figures/
+/AGENTS.md
 
 # ImageNet reproduction environments and generated artifacts
 .venv-reproduce/
@@ -68,3 +72,36 @@ reproductions/
 *.safetensors
 model_zoo/
 data_zoo/
+
+# Local data, machine credentials and generated artifacts
+*.ckpt
+*.ptl
+*.distcp
+*.safetensors.index.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kubeconfig
+.netrc
+.pypirc
+.aws/
+.ssh/
+.huggingface/
+.hf_token
+.cache/
+.hf/
+checkpoints/
+.venv-*/
+*.egg
+.vscode/
+__MACOSX/
+*.zip
+*.tar
+*.tar.gz
+*.tar.zst
+/h3/training/sources.json
+/h3/training/reference_order.npz
+/h3/training/cache/
+/h3/training/vendor/

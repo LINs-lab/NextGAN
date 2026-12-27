@@ -1,0 +1,52 @@
+{
+  "model_revision": "9ac0dd7aabc2c651fcf0ace4c00b2bffd9c8c8a6",
+  "world_size": 16,
+  "nextgan2": {
+    "feature_layers": [
+      24
+    ],
+    "latent_feature_spatial_pool": [
+      2,
+      2
+    ],
+    "lora_alpha": 128.0,
+    "lora_rank": 128,
+    "max_sequence_length": 65536,
+    "modality_mode": "joint_av",
+    "representation_audio_noise_shift": 1.0,
+    "representation_audio_time_range": [
+      0.0,
+      1.0
+    ],
+    "representation_noise_base_range": [
+      0.0,
+      1.0
+    ],
+    "representation_noise_enabled": true,
+    "representation_noise_sampling": "uniform",
+    "representation_pair_noise": true,
+    "representation_video_noise_shift": 1.0,
+    "representation_video_time_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "checkpoint_every": 250,
+  "generator_updates": 10000,
+  "sample_every": 100,
+  "variant": "fl2va",
+  "global_batch_size": 16,
+  "mix_seed": 9,
+  "nodes": 2,
+  "gpus_per_node": 8,
+  "dp_size": 16,
+  "usp_size": 1,
+  "real_fake_gaussian_noise": "shared_same_epsilon",
+  "attention": {
+    "allow_fallback": false,
+    "backend": "flash_attention_4",
+    "blas_backend": "default",
+    "debug": false,
+    "deterministic": false
+  }
+}

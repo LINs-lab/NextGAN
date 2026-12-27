@@ -1,0 +1,2 @@
+# The patch reproduces upstream whitespace byte for byte.
+wan/evaluation/vbench/compatibility.patch -whitespace

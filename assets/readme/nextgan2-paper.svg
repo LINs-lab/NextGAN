@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="215" height="26" viewBox="0 0 215 26">
+  <title>NextGAN2.0 · In preparation</title>
+  <rect width="215" height="26" rx="4" fill="#203847"/>
+  <path d="M110 0H211Q215 0 215 4V22Q215 26 211 26H110Z" fill="#096875"/>
+  <g fill="none" stroke="#78d9d5" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2"><path d="M6 19Q10 9 22 11M6 14Q12 5 22 6M9 22Q11 15 22 16M19 3L23 6L19 9M19 13L23 16L19 19" /></g>
+  <g fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="12.5">
+    <text x="67.5" y="17.5" font-weight="600" text-anchor="middle">NextGAN2.0</text>
+    <text x="162.5" y="17.5" text-anchor="middle">In preparation</text>
+  </g>
+</svg>

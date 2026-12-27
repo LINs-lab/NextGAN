@@ -1,0 +1,54 @@
+{
+  "experiment": "nextgan/wan21_14b_latent_dit",
+  "source_commit": "f55c26e86f312d7b7e0aa08054ce8bb03eba3c49",
+  "source_archive_sha256": "eab97c14e398aa7f8a8679577189ce12fafb07dca212a8d15f13bb812592ec8d",
+  "entry_sha256": "a9df8f79c678b73038da385c0ecd005b4267f0abe1cc3d052c24ec0e017ff861",
+  "backbone_original_sha256": "9254a61d4fe5b65a9b31cbd775b1ab5087683e2147dba221d1f21ef607044bd8",
+  "backbone_patched_sha256": "7969a69955e93fe0c15af1cffc15dacb835b0597128bc5911732067afe2554af",
+  "initialization": "Wan2.1-T2V-14B.dcp",
+  "resume": null,
+  "frames": 81,
+  "height": 480,
+  "width": 832,
+  "latent_shape": [
+    16,
+    21,
+    60,
+    104
+  ],
+  "max_iter": 8000,
+  "critic_steps": 2,
+  "generator_lr": 1e-05,
+  "generator_ema_beta": 0.999,
+  "discriminator_lr": 5e-05,
+  "layers": [
+    7,
+    11,
+    15
+  ],
+  "spatial_pool": [
+    2,
+    2
+  ],
+  "feature_input": "noisy",
+  "lora_rank": 256,
+  "lora_alpha": 256,
+  "max_simulation_steps": 4,
+  "nodes": 2,
+  "gpus_per_node": 8,
+  "cp": 8,
+  "fsdp_shard_size": 8,
+  "grad_accum_iter": 4,
+  "batch_size": 2,
+  "global_batch": 16,
+  "training_shards": 970,
+  "run_validation": false,
+  "checkpoint_interval": 100,
+  "sample_interval": 100,
+  "sample_steps": [
+    1,
+    2,
+    4
+  ],
+  "sample_seed": 17000
+}

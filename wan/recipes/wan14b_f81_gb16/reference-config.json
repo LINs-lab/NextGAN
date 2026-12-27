@@ -1,0 +1,376 @@
+{
+  "checkpoint": {
+    "dcp_allow_mismatched_size": "False",
+    "keys_not_to_resume": [],
+    "load_path": "",
+    "load_training_state": "False",
+    "only_load_scheduler_state": "False",
+    "prefer_load_path": "False",
+    "save_iter": "100",
+    "strict_resume": "True",
+    "type": {
+      "_target_": "<class 'method.checkpointing.distributed.VideoCheckpointer'>",
+      "callbacks": null
+    }
+  },
+  "dataloader_train": {
+    "_target_": "<function create_dataloader>",
+    "batch_size": "2",
+    "exclude_path_patterns": [],
+    "num_workers": "2",
+    "prefetch_factor": "2",
+    "sample_transform": null,
+    "shuffle_buffer": "128",
+    "shuffle_samples": "True",
+    "shuffle_shards": "True",
+    "tar_path_pattern": "$DATA_ROOT/datasets/Wan_datasets/Wan2.1_14B_480p_16:9_Euler-step100_shift-3.0_cfg-5.0_seed-0_250K/shard-*.tar"
+  },
+  "dataloader_val": {
+    "_target_": "<function create_dataloader>",
+    "batch_size": "1",
+    "exclude_path_patterns": [],
+    "num_workers": "1",
+    "prefetch_factor": "2",
+    "sample_transform": null,
+    "shuffle_buffer": "4",
+    "shuffle_samples": "False",
+    "shuffle_shards": "False",
+    "tar_path_pattern": "$DATA_ROOT/datasets/Wan_datasets/Wan2.1_14B_480p_16:9_Euler-step100_shift-3.0_cfg-5.0_seed-0_250K/shard-*.tar"
+  },
+  "job": {
+    "group": "wan21_14b",
+    "name": "nextgan-14b-f81-layers7-11-15-pool2",
+    "project": "gan_video_rcm",
+    "wandb_mode": "online"
+  },
+  "model": {
+    "_recursive_": "False",
+    "_target_": "<class 'method.models.nextgan.GANVideoModel'>",
+    "config": {
+      "conditioner": {
+        "_target_": "<class 'method.conditioning.TextConditioner'>",
+        "text": {
+          "_target_": "<class 'method.conditioning.TextAttr'>",
+          "dropout_rate": "0.0",
+          "empty_string_embeddings_path": "negative_prompt/empty_string_umt5.pt",
+          "input_key": [
+            "t5_text_embeddings"
+          ],
+          "use_empty_string": "False"
+        }
+      },
+      "critic_steps": 2,
+      "decoder_pipeline_cuts": null,
+      "decoder_pipeline_input_shape": null,
+      "decoder_pipeline_stages": 1,
+      "decoder_pipeline_temporal_chunk_size": 0,
+      "discriminator_betas": [
+        0.0,
+        0.99
+      ],
+      "discriminator_lr": 5e-05,
+      "discriminator_weight_decay": 0.0,
+      "discriminators": [
+        {
+          "params": {
+            "loss_weight": "1.0"
+          },
+          "representor": {
+            "feat_dim": "5120",
+            "layers": [
+              "7"
+            ],
+            "type": "latent_dit"
+          },
+          "tracker": {
+            "activation_checkpoint": "False",
+            "checkpoint_query_chunks": "False",
+            "compute_dtype": "bf16",
+            "context_parallel_backend": "ring",
+            "depth": "4",
+            "hidden_dim": "768",
+            "num_heads": "12",
+            "ring_math_attention": "True",
+            "ring_math_dtype": "bfloat16",
+            "ring_math_query_chunk_size": null
+          }
+        },
+        {
+          "params": {
+            "loss_weight": "1.0"
+          },
+          "representor": {
+            "feat_dim": "5120",
+            "layers": [
+              "11"
+            ],
+            "type": "latent_dit"
+          },
+          "tracker": {
+            "activation_checkpoint": "False",
+            "checkpoint_query_chunks": "False",
+            "compute_dtype": "bf16",
+            "context_parallel_backend": "ring",
+            "depth": "4",
+            "hidden_dim": "768",
+            "num_heads": "12",
+            "ring_math_attention": "True",
+            "ring_math_dtype": "bfloat16",
+            "ring_math_query_chunk_size": null
+          }
+        },
+        {
+          "params": {
+            "loss_weight": "1.0"
+          },
+          "representor": {
+            "feat_dim": "5120",
+            "layers": [
+              "15"
+            ],
+            "type": "latent_dit"
+          },
+          "tracker": {
+            "activation_checkpoint": "False",
+            "checkpoint_query_chunks": "False",
+            "compute_dtype": "bf16",
+            "context_parallel_backend": "ring",
+            "depth": "4",
+            "hidden_dim": "768",
+            "num_heads": "12",
+            "ring_math_attention": "True",
+            "ring_math_dtype": "bfloat16",
+            "ring_math_query_chunk_size": null
+          }
+        }
+      ],
+      "fsdp_shard_size": 8,
+      "generator_ema_beta": 0.999,
+      "guidance_scale": 1.0,
+      "input_latents_normalized": true,
+      "latent_feature_spatial_pool": [
+        2,
+        2
+      ],
+      "lora": {
+        "alpha": 256.0,
+        "dropout": 0.0,
+        "enabled": true,
+        "rank": 256,
+        "targets": [
+          "blocks.*.self_attn.q",
+          "blocks.*.self_attn.k",
+          "blocks.*.self_attn.v",
+          "blocks.*.self_attn.o",
+          "blocks.*.cross_attn.q",
+          "blocks.*.cross_attn.k",
+          "blocks.*.cross_attn.v",
+          "blocks.*.cross_attn.o",
+          "blocks.*.ffn.0",
+          "blocks.*.ffn.2"
+        ]
+      },
+      "loss_mode": "nextgan",
+      "max_simulation_steps": 4,
+      "net": {
+        "_target_": "<class 'method.backbones.wan21.WanModel'>",
+        "context_parallel_backend": "ring",
+        "cross_attn_norm": "True",
+        "dim": "5120",
+        "eps": "1e-06",
+        "ffn_dim": "13824",
+        "freq_dim": "256",
+        "in_dim": "16",
+        "model_type": "t2v",
+        "num_heads": "40",
+        "num_layers": "40",
+        "out_dim": "16",
+        "patch_size": [
+          "1",
+          "2",
+          "2"
+        ],
+        "qk_norm": "True",
+        "sac_config": {
+          "every_n_blocks": 1,
+          "mode": "none"
+        },
+        "text_dim": "4096",
+        "text_len": "512"
+      },
+      "precision": "bfloat16",
+      "pretrained_dcp": "$DATA_ROOT/pretrained/wan_base/native/Wan2.1-T2V-14B.dcp",
+      "rcm_mid_timesteps": [
+        1.3,
+        1.0,
+        0.6
+      ],
+      "rcm_sigma_max": 80.0,
+      "rcm_train_time_mean": 0.0,
+      "rcm_train_time_std": 1.6,
+      "tokenizer": {
+        "_target_": "<class 'method.backbones.vae.Wan2pt1VAEInterface'>",
+        "chunk_duration": "81",
+        "vae_pth": "$DATA_ROOT/pretrained/wan_base/native/Wan2.1_VAE.pth"
+      },
+      "tracker_context_parallel": true,
+      "tracker_context_parallel_size": 8,
+      "unconditional_embedding_path": "$DATA_ROOT/pretrained/wan_base/native/umT5_wan_negative_emb.pt"
+    }
+  },
+  "model_parallel": {
+    "_cpu_offloading_context": null,
+    "async_tensor_model_parallel_allreduce": false,
+    "autocast_dtype": "torch.float32",
+    "barrier_with_L1_time": true,
+    "batch_p2p_comm": true,
+    "batch_p2p_sync": true,
+    "bf16": false,
+    "context_parallel_size": 8,
+    "cpu_offloading": false,
+    "cpu_offloading_activations": true,
+    "cpu_offloading_num_layers": 0,
+    "cpu_offloading_weights": true,
+    "cross_entropy_fusion_impl": "native",
+    "cross_entropy_loss_fusion": false,
+    "deallocate_pipeline_outputs": false,
+    "defer_embedding_wgrad_compute": false,
+    "deterministic_mode": false,
+    "enable_autocast": false,
+    "expert_model_parallel_size": 1,
+    "expert_tensor_parallel_size": 1,
+    "finalize_model_grads_func": null,
+    "fp16": false,
+    "grad_scale_func": null,
+    "grad_sync_func": null,
+    "gradient_accumulation_fusion": false,
+    "hierarchical_context_parallel_sizes": null,
+    "microbatch_group_size_per_vp_stage": 1,
+    "moe_extended_tp": false,
+    "no_sync_func": null,
+    "num_microbatches_with_partial_activation_checkpoints": null,
+    "overlap_p2p_comm": false,
+    "overlap_p2p_comm_warmup_flush": false,
+    "param_sync_func": null,
+    "params_dtype": "torch.float32",
+    "perform_initialization": true,
+    "pipeline_dtype": null,
+    "pipeline_model_parallel_comm_backend": null,
+    "pipeline_model_parallel_size": 1,
+    "pipeline_model_parallel_split_rank": null,
+    "sequence_parallel": false,
+    "tensor_model_parallel_size": 1,
+    "timers": null,
+    "tp_comm_atomic_ag": false,
+    "tp_comm_atomic_rs": false,
+    "tp_comm_bootstrap_backend": "nccl",
+    "tp_comm_bulk_dgrad": true,
+    "tp_comm_bulk_wgrad": true,
+    "tp_comm_overlap": false,
+    "tp_comm_overlap_ag": true,
+    "tp_comm_overlap_disable_fc1": false,
+    "tp_comm_overlap_disable_qkv": false,
+    "tp_comm_overlap_rs": true,
+    "tp_comm_overlap_rs_dgrad": false,
+    "tp_comm_split_ag": true,
+    "tp_comm_split_rs": true,
+    "use_cpu_initialization": false,
+    "use_ring_exchange_p2p": false,
+    "use_te_rng_tracker": false,
+    "variable_seq_lengths": false,
+    "virtual_pipeline_model_parallel_size": null,
+    "wgrad_deferral_limit": 0
+  },
+  "optimizer": {
+    "_target_": "<function get_base_optimizer>",
+    "betas": [
+      "0.9",
+      "0.99"
+    ],
+    "eps": "1e-08",
+    "lr": "1e-05",
+    "model": null,
+    "optim_type": "adamw",
+    "weight_decay": "0.01"
+  },
+  "scheduler": {
+    "_target_": "<class 'method.runtime.lr_scheduler.LambdaLinearScheduler'>",
+    "cycle_lengths": [
+      "10000000000000"
+    ],
+    "f_max": [
+      "1.0"
+    ],
+    "f_min": [
+      "1.0"
+    ],
+    "f_start": [
+      "1e-06"
+    ],
+    "verbosity_interval": "0",
+    "warm_up_steps": [
+      "100"
+    ]
+  },
+  "trainer": {
+    "callbacks": {
+      "iteration_logger": {
+        "_target_": "<class 'third_party.imaginaire.utils.callback.IterationLoggerCallback'>"
+      },
+      "manual_gc": {
+        "_target_": "<class 'third_party.imaginaire.callbacks.manual_gc.ManualGarbageCollection'>",
+        "every_n": "5",
+        "warm_up": "5"
+      },
+      "progress_bar": {
+        "_target_": "<class 'third_party.imaginaire.utils.callback.ProgressBarCallback'>"
+      },
+      "qualitative_sample": {
+        "_target_": "<class 'method.sampling.callbacks.VideoSampleCallback'>",
+        "every_n": "100",
+        "fixed_prompt": "A golden retriever runs across a grassy field in bright natural sunlight, tail wagging, tongue out, cinematic lighting.",
+        "fps": "16",
+        "output_subdir": "gan_samples",
+        "run_at_start": "False",
+        "run_on_resume": "False",
+        "sample_steps": [
+          "1",
+          "2",
+          "4"
+        ],
+        "seed": "17000",
+        "step_offset": "0"
+      }
+    },
+    "cudnn": {
+      "benchmark": "True",
+      "deterministic": "False"
+    },
+    "ddp": {
+      "broadcast_buffers": "True",
+      "find_unused_parameters": "False",
+      "static_graph": "True"
+    },
+    "distributed_parallelism": "fsdp",
+    "grad_accum_iter": "4",
+    "grad_clip_enabled": "True",
+    "grad_clip_error_if_nonfinite": "True",
+    "grad_clip_norm": "1.0",
+    "grad_clip_sanitize_nonfinite": "False",
+    "grad_scaler_args": {
+      "enabled": "False"
+    },
+    "logging_iter": "10",
+    "max_iter": "8000",
+    "max_val_iter": "1",
+    "memory_format": "torch.preserve_format",
+    "run_validation": "False",
+    "seed": "0",
+    "timeout_period": "3600",
+    "type": {
+      "_target_": "<class 'method.training.trainer.VideoTrainer'>",
+      "config": null
+    },
+    "validation_iter": "100"
+  }
+}

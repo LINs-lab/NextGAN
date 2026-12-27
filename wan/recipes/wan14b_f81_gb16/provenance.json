@@ -1,0 +1,15 @@
+{
+  "base_dcp_metadata_sha256": "72463cdb9219faf30185ec549fe6db113864e04c0f1e31c384dde892d73719de",
+  "base_dcp_shards": 1095,
+  "base_tensor_sha256": "2639cdebfa5337f8749c3aaa476cb2497ba40a11f2bb49bade3e3e3de462aa07",
+  "native_config_yaml_sha256": "6a23a6f3edb3e166a29a6d3fa51bf3a0a25ec2d702b4a1548994ff74be185cab",
+  "original_recipe_sha256": "8f355ee9d955244a7608494d5faf8237866d8397c06e3fd605b518ea65c14c47",
+  "reference_g500_metadata_sha256": {
+    "model/.metadata": "d0459bb199b1548db4d383831bcd5be998a94305a97b84cf563b152eb76d4c16",
+    "optim_discriminator/.metadata": "8a734847f23c04cfcaf9f4a728fbfabdd1c32d29a4dd02e99de29fd5e9305546",
+    "optim_net/.metadata": "ab575b4f6c9b3c54daec21bbf41a989fdf6b51e248593ed74bf64031faf4633e",
+    "scheduler_discriminator/.metadata": "900eba53f2caa263c4a7c424224dc6a4be0da2f4ee6fdfa63ae3fb0d35e86523",
+    "scheduler_net/.metadata": "794ca6c1e26b5bf2ea1b6c8904f44ab38ed729132caa6d784f53cd713c73a694",
+    "trainer/.metadata": "7eaf35ae531021d1ba10777664915ed5b20f5896d8e5d35890e809bace0eafb5"
+  }
+}

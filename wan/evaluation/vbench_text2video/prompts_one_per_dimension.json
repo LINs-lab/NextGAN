@@ -1,0 +1,107 @@
+[
+  {
+    "prompt": "a person swimming in ocean",
+    "dimensions": ["subject_consistency"],
+    "augmented_prompt": "A lone swimmer, clad in a sleek black wetsuit, glides effortlessly through the crystal-clear turquoise waters of the vast ocean. The sun casts shimmering patterns on the surface, illuminating the underwater world teeming with vibrant marine life. As the swimmer's arms slice through the water, schools of colorful fish dart around, creating a mesmerizing dance of nature. The camera captures close-up shots of the swimmer's determined face, droplets of water glistening on their skin, and the rhythmic motion of their strokes. The serene expanse of the ocean stretches out to the horizon, where the sky meets the sea in a seamless blend of blue hues.",
+    "source_index": 257
+  },
+  {
+    "prompt": "alley",
+    "dimensions": ["background_consistency"],
+    "augmented_prompt": "A narrow, cobblestone alleyway, bathed in the soft glow of vintage street lamps, stretches between tall, weathered brick buildings adorned with ivy. The scene begins with a gentle drizzle, creating a reflective sheen on the cobblestones. As the camera pans, a black cat with piercing green eyes darts across the path, adding a touch of mystery. The alley is lined with quaint, shuttered windows and wooden doors, some slightly ajar, hinting at hidden stories within. A soft breeze rustles the leaves of potted plants and hanging flower baskets, while distant, muffled sounds of city life create a serene yet vibrant atmosphere.",
+    "auxiliary_info": {"scene": {"scene": {"scene": "alley"}}},
+    "source_index": 774
+  },
+  {
+    "prompt": "In a still frame, a stop sign",
+    "dimensions": ["temporal_flickering"],
+    "augmented_prompt": "In a still frame, a weathered stop sign stands prominently at a quiet intersection, its red paint slightly faded and edges rusted, evoking a sense of time passed. The sign is set against a backdrop of a serene suburban street, lined with tall, leafy trees whose branches gently sway in the breeze. The sky above is a soft gradient of twilight hues, transitioning from deep blue to a warm orange, suggesting the end of a peaceful day. The surrounding area is calm, with neatly trimmed lawns and quaint houses, their windows glowing softly with indoor lights, adding to the tranquil atmosphere.",
+    "source_index": 0
+  },
+  {
+    "prompt": "a person giving a presentation to a room full of colleagues",
+    "dimensions": ["motion_smoothness"],
+    "augmented_prompt": "A confident individual stands at the front of a modern conference room, dressed in a crisp white shirt, navy blazer, and black slacks, holding a sleek remote. The room is filled with attentive colleagues seated at a long, polished wooden table, their eyes focused on a large screen displaying vibrant slides. The presenter gestures animatedly, emphasizing key points, while the audience, diverse in age and attire, nods and takes notes. The room is well-lit, with large windows allowing natural light to flood in, and the atmosphere is one of engagement and collaboration. The presentation continues with the speaker moving around, engaging with the audience, and answering questions, fostering a dynamic and interactive environment.",
+    "source_index": 258
+  },
+  {
+    "prompt": "a person washing the dishes",
+    "dimensions": ["dynamic_degree"],
+    "augmented_prompt": "A person stands at a kitchen sink, their hands immersed in soapy water, meticulously scrubbing a plate. The kitchen is warmly lit, with wooden cabinets and a window revealing a serene garden outside. The person, wearing a cozy sweater and an apron, carefully rinses the plate under a stream of clear water, the sound of running water adding to the tranquil atmosphere. They place the clean plate on a drying rack, where other dishes glisten in the light. The scene captures the simple, soothing rhythm of daily life, with the person's focused expression reflecting a moment of peaceful routine.",
+    "source_index": 259
+  },
+  {
+    "prompt": "A beautiful coastal beach in spring, waves lapping on sand by Hokusai, in the style of Ukiyo",
+    "dimensions": ["aesthetic_quality"],
+    "augmented_prompt": "A serene coastal beach unfolds in spring, depicted in the iconic Ukiyo-e style of Hokusai. Gentle waves, meticulously detailed, lap against the golden sand, creating a rhythmic dance. The shoreline is adorned with delicate cherry blossoms, their pink petals contrasting beautifully with the azure sea. Traditional Japanese fishing boats, with their sails billowing, dot the horizon, adding a sense of timelessness. The sky, painted in soft pastels, transitions from a pale blue to a warm, inviting hue, capturing the essence of a tranquil spring day. The entire scene exudes a harmonious blend of nature's beauty and artistic elegance.",
+    "auxiliary_info": {"appearance_style": {"appearance_style": "by Hokusai, in the style of Ukiyo"}},
+    "source_index": 495
+  },
+  {
+    "prompt": "The bund Shanghai, oil painting",
+    "dimensions": ["imaging_quality"],
+    "augmented_prompt": "A mesmerizing oil painting captures the essence of The Bund in Shanghai, with its iconic skyline bathed in the warm glow of a setting sun. The historic buildings, rendered in rich, textured brushstrokes, stand majestically along the waterfront, their architectural details highlighted by the golden light. The Huangpu River reflects the vibrant hues of the sky, creating a shimmering pathway that leads the eye through the scene. In the foreground, a few elegantly dressed figures stroll along the promenade, their forms softened by the painter's delicate touch, adding a sense of timeless elegance to the bustling cityscape. The overall composition exudes a harmonious blend of tradition and modernity, encapsulating the spirit of Shanghai in a single, captivating image.",
+    "auxiliary_info": {"appearance_style": {"appearance_style": "oil painting"}},
+    "source_index": 503
+  },
+  {
+    "prompt": "a person",
+    "dimensions": ["object_class"],
+    "augmented_prompt": "A solitary figure stands on a windswept cliff, their silhouette framed by a dramatic sunset, wearing a long, flowing coat that billows in the breeze. The sky is ablaze with hues of orange, pink, and purple, casting a warm glow on the scene. The person gazes out over the vast ocean, waves crashing against the rocks below, embodying a sense of contemplation and solitude. As the camera zooms in, their face reveals a serene expression, eyes reflecting the colors of the sky. The final shot captures them turning away, walking along the cliff's edge, the coat trailing behind, as the sun dips below the horizon.",
+    "auxiliary_info": {"object_class": {"object": "person"}},
+    "source_index": 329
+  },
+  {
+    "prompt": "a bird and a cat",
+    "dimensions": ["multiple_objects"],
+    "augmented_prompt": "In a sunlit garden, a sleek black cat with piercing green eyes sits poised on a wooden fence, its tail flicking with curiosity. Nearby, a vibrant blue jay perches on a blooming cherry blossom branch, its feathers shimmering in the sunlight. The cat's gaze is fixed on the bird, but there's a sense of peaceful coexistence rather than predation. The bird chirps melodiously, and the cat's ears twitch in response, creating a harmonious scene. The garden, filled with colorful flowers and lush greenery, serves as a tranquil backdrop to this delicate interaction between the two creatures.",
+    "auxiliary_info": {"multiple_objects": {"object": "bird and cat"}},
+    "source_index": 75
+  },
+  {
+    "prompt": "A person is riding a bike",
+    "dimensions": ["human_action"],
+    "augmented_prompt": "A spirited individual rides a vintage bicycle along a sunlit, tree-lined path, wearing a casual outfit of a white t-shirt, denim shorts, and sneakers. The scene captures the golden hour, with sunlight filtering through the leaves, casting dappled shadows on the ground. The rider's hair flows freely in the breeze, and a joyful smile lights up their face. As they pedal, the camera zooms in to reveal the intricate details of the bike's design, including its classic handlebars and shiny bell. The background features a serene park with blooming flowers and a distant lake, enhancing the sense of freedom and tranquility.",
+    "source_index": 157
+  },
+  {
+    "prompt": "a red bicycle",
+    "dimensions": ["color"],
+    "augmented_prompt": "A vibrant red bicycle stands alone on a cobblestone street, its glossy frame gleaming under the soft morning sunlight. The bike, with its classic design, features a brown leather saddle and matching handlebar grips, exuding a timeless charm. In the background, a quaint European town with pastel-colored buildings and flower boxes on windowsills adds to the picturesque scene. The bicycle's shadow stretches across the cobblestones, hinting at the early hour. As the camera pans, the red bicycle becomes a symbol of freedom and adventure, inviting viewers to imagine the journeys it has yet to embark on.",
+    "auxiliary_info": {"color": {"color": "red"}},
+    "source_index": 408
+  },
+  {
+    "prompt": "a bicycle on the left of a car, front view",
+    "dimensions": ["spatial_relationship"],
+    "augmented_prompt": "A sleek, modern bicycle with a matte black frame and thin tires stands to the left of a shiny, red sports car, both positioned on a quiet, tree-lined street. The bicycle's handlebars are slightly turned, and its shadow stretches across the pavement, hinting at the early morning sun. The car's polished surface reflects the surrounding greenery, creating a harmonious blend of nature and technology. The scene captures a moment of stillness, with the bicycle and car side by side, symbolizing the contrast between human-powered simplicity and high-speed luxury.",
+    "auxiliary_info": {"spatial_relationship": {"spatial_relationship": {"object_a": "bicycle", "object_b": "car", "relationship": "on the left of"}}},
+    "source_index": 860
+  },
+  {
+    "prompt": "amusement park",
+    "dimensions": ["scene"],
+    "augmented_prompt": "A vibrant amusement park comes to life at dusk, with colorful lights illuminating the sky. The Ferris wheel, adorned with twinkling bulbs, rotates slowly, offering panoramic views of the bustling park below. Nearby, a roller coaster roars with excitement, its cars filled with thrill-seekers screaming in delight as they navigate steep drops and sharp turns. Cotton candy vendors and food stalls line the pathways, their bright signs and delicious aromas inviting visitors to indulge. Children laugh and chase each other near a whimsical carousel, its painted horses moving up and down to cheerful music. The scene is filled with joy, excitement, and the timeless magic of a night at the amusement park.",
+    "auxiliary_info": {"scene": {"scene": {"scene": "amusement park"}}},
+    "source_index": 775
+  },
+  {
+    "prompt": "A beautiful coastal beach in spring, waves lapping on sand, Van Gogh style",
+    "dimensions": ["appearance_style"],
+    "augmented_prompt": "A breathtaking coastal beach in spring, with gentle waves lapping against the golden sand, is depicted in the vibrant, swirling brushstrokes of Van Gogh. The sky is a mesmerizing blend of azure and soft white clouds, painted with dynamic, expressive strokes. The turquoise sea shimmers with hints of emerald and sapphire, each wave cresting with a touch of frothy white. The beach is dotted with delicate wildflowers in shades of lavender, yellow, and pink, their colors vivid and alive. The entire scene is infused with the energy and movement characteristic of Van Gogh's style, creating a dreamlike, enchanting atmosphere.",
+    "auxiliary_info": {"appearance_style": {"appearance_style": "Van Gogh style"}},
+    "source_index": 493
+  },
+  {
+    "prompt": "Close up of grapes on a rotating table.",
+    "dimensions": ["overall_consistency"],
+    "augmented_prompt": "A close-up shot captures a cluster of plump, dewy grapes, glistening under soft studio lighting as they slowly rotate on a sleek, reflective table. The grapes, varying in shades of deep purple and rich green, showcase their smooth, taut skins and tiny droplets of moisture. As the table turns, the light dances across the grapes, highlighting their natural sheen and the subtle textures of their surfaces. The background remains a soft blur, ensuring the focus stays on the luscious, rotating grapes, evoking a sense of freshness and abundance.",
+    "source_index": 683
+  },
+  {
+    "prompt": "A beautiful coastal beach in spring, waves lapping on sand, in super slow motion",
+    "dimensions": ["temporal_style"],
+    "augmented_prompt": "A breathtaking coastal beach in spring, where gentle waves caress the golden sand in super slow motion. The scene captures the delicate dance of turquoise waters, each wave rolling gracefully and retreating with a soft whisper. The shoreline is adorned with scattered seashells and smooth pebbles, glistening under the warm sunlight. In the background, vibrant wildflowers bloom along the dunes, adding splashes of color to the serene landscape. Seagulls glide effortlessly above, their calls blending harmoniously with the rhythmic sound of the waves. The entire scene exudes tranquility and the rejuvenating essence of springtime by the sea.",
+    "source_index": 583
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "transformation": "Namespaced imports. The tracker runs on complete sequences and omits the optional private sequence-parallel backend.",
+  "files": {
+    "nextgan/types.py": {
+      "source": "nextgan/types.py",
+      "source_sha256": "b9e1402722a33685e5fd5465baaa3bd808f8e2ad762129dbd5e264efc268ab1d",
+      "vendored_sha256": "b9e1402722a33685e5fd5465baaa3bd808f8e2ad762129dbd5e264efc268ab1d"
+    },
+    "nextgan/tracker.py": {
+      "source": "nextgan/tracker.py",
+      "source_sha256": "dcd19a3be1b9cc1ddedd0e18b5dd5123163b588901df9e678303bab45975ae8c",
+      "vendored_sha256": "6a41c5760449cb05d895cae1a43e211699a9d4570299e4e560e96d64389b2a77"
+    },
+    "nextgan/objectives.py": {
+      "source": "nextgan/objectives.py",
+      "source_sha256": "99ef6b52eb19ad2beeee5237a422d726e7527b3dcefed0367aa592c12a7d8962",
+      "vendored_sha256": "99ef6b52eb19ad2beeee5237a422d726e7527b3dcefed0367aa592c12a7d8962"
+    },
+    "nextgan/modality_reduction.py": {
+      "source": "nextgan/modality_reduction.py",
+      "source_sha256": "a09ad28da98812df35e128e60fea7ad05c6c1d7e7209dbc2a267a8b86dde1c77",
+      "vendored_sha256": "a09ad28da98812df35e128e60fea7ad05c6c1d7e7209dbc2a267a8b86dde1c77"
+    },
+    "nextgan2/objectives.py": {
+      "source": "nextgan2/objectives.py",
+      "source_sha256": "9d10b7750e69ee0b3685c5285503565d0ed3e42afc78fb941080efb35147131e",
+      "vendored_sha256": "a2a74cd04cf36b8c11e5323db33b71ba8f12ea467e1ac9a7b2fce232509e2b3f"
+    },
+    "nextgan2/tracker.py": {
+      "source": "nextgan2/tracker.py",
+      "source_sha256": "44349fb1ff310f620e8bf7223c8c64065333a7f004666d0d59af06e51ca0ade0",
+      "vendored_sha256": "a57b6d3225ed3f58ced4398c0b9e2a9ea8da711c158e2056cfae451d8ed0124d"
+    }
+  }
+}

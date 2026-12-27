@@ -1,0 +1,714 @@
+{
+  "upstream_revision": "96b92a082ae860a082ad10e02b5d863857ccee4e",
+  "profiles": {
+    "optimized": "d26e3cc60c4ee4ba5b73fabb433db36884b4ed711d660f5e57c5f515ff9765bb",
+    "sample": "8867de536c0104522a0677c90a4ef496307b87709a56415bc2ffbfd9feee7a73"
+  },
+  "package_files": {
+    "pyproject.toml": [
+      "overlay",
+      "6f746527c8bbd659e52008d9898e526852316e7491a88d7e9ecbcfe4cae88bab"
+    ],
+    "src/solarwm/__init__.py": [
+      "upstream",
+      "726dca7cf7469c087cc3a84827539e02b7cb4063859690ef09e0c4dbcb3ac6ca"
+    ],
+    "src/solarwm/__main__.py": [
+      "upstream",
+      "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    ],
+    "src/solarwm/backends/__init__.py": [
+      "upstream",
+      "4b1cc0fb39af636e804fae3a8fd5c9a0f6b0cf005ada967625707859a515e222"
+    ],
+    "src/solarwm/backends/ltx25/__init__.py": [
+      "upstream",
+      "ab23d77f4b1679dbdf868a0d79b6640b52367869a4529d8040660c315c166de8"
+    ],
+    "src/solarwm/backends/ltx25/adapter.py": [
+      "upstream",
+      "d65d04f9da7d310d52c563226deac96958b20f97079b40782543f967ee42b5c3"
+    ],
+    "src/solarwm/backends/ltx25/artifact.py": [
+      "upstream",
+      "d3155f9a7f3b8d63fe751b7c023ceb45fd01b7f55fbef4992c304ee0fc9a8aff"
+    ],
+    "src/solarwm/backends/ltx25/backend.py": [
+      "upstream",
+      "521b8e06bfeb9fdadf38a58dcaf391d5e4940965b61cb7d5ac4e70691d42cd2b"
+    ],
+    "src/solarwm/backends/ltx25/camera.py": [
+      "upstream",
+      "0de7e405dce129200e996440327d0ad994429ddf84855b34ca449dbafe4ec32a"
+    ],
+    "src/solarwm/backends/ltx25/checkpoint.py": [
+      "upstream",
+      "7e9c896ad96ea124175cba3b4c0dc2e514b2a12188683ba564021858e173bef6"
+    ],
+    "src/solarwm/backends/ltx25/codec.py": [
+      "upstream",
+      "0ce0258159f14d8fe38f838991b16666e4172865d27c19e81626dc9dc334330f"
+    ],
+    "src/solarwm/backends/ltx25/config.py": [
+      "upstream",
+      "c472f64e3f8a54ac546fb2eb9cc880a31be9a6a3460eb87979bfe7f59cebc53a"
+    ],
+    "src/solarwm/backends/ltx25/distributed.py": [
+      "upstream",
+      "a0caf03d64547785b2a6ae7cd5e15e59cc63622db8d224f13300fc670c434450"
+    ],
+    "src/solarwm/backends/ltx25/flow.py": [
+      "upstream",
+      "b5a880eeb448b5afe380fff67fb24aa47a995f7d9d3eb0192599e62796c2a9a6"
+    ],
+    "src/solarwm/backends/ltx25/geometry.py": [
+      "upstream",
+      "afac5261b8aedc3eebb2dc9449aa3c2fbfcb3f26c8fe3d6bb8b6768e705da81e"
+    ],
+    "src/solarwm/backends/ltx25/inference.py": [
+      "upstream",
+      "9a4a21e058e0d9454a7a062813836c0fac43f221f00a94608d78e6fd4da5fa1d"
+    ],
+    "src/solarwm/backends/ltx25/official.py": [
+      "upstream",
+      "749764d90d5dffcf26d4c2dabc1cc17fa0a87d5ff4cf03be30bb8ee556d2f456"
+    ],
+    "src/solarwm/backends/ltx25/official_codec.py": [
+      "upstream",
+      "293ca642e96a05ccc6268116cb18c073cb17c2d7bbadd734776de1a1744896aa"
+    ],
+    "src/solarwm/backends/ltx25/preencode.py": [
+      "upstream",
+      "546b646593098f4b24578d7e9f414374be9ae07b0d64023f5b7d0847d353be6f"
+    ],
+    "src/solarwm/backends/ltx25/preencode_transaction.py": [
+      "upstream",
+      "28d8e5d9ffdf58b016d0129d433ecc494341fdd095e60fa09be1c0b8678fc2c3"
+    ],
+    "src/solarwm/backends/ltx25/readiness.py": [
+      "upstream",
+      "ee56588a533fdab401aa95db6e9f8ca89de0a5a8b24967ef3a3b1656b00605b4"
+    ],
+    "src/solarwm/backends/ltx25/runtime.py": [
+      "upstream",
+      "e8cf696061f6e18b22ad58a17bb2e22e1057cf3a2aee87a5c51039fa58e8d52e"
+    ],
+    "src/solarwm/backends/ltx25/torch_data.py": [
+      "upstream",
+      "9691bbbec87ec862c4a34753ea745a056342e1206901848ca9c9e3bb983707d9"
+    ],
+    "src/solarwm/backends/ltx25/torch_distributed.py": [
+      "upstream",
+      "f153e0bbf54aa069189a1cc72ff92376e4c4a9bf159de365a6dacc1441f78535"
+    ],
+    "src/solarwm/backends/ltx25/torch_flow.py": [
+      "upstream",
+      "4d9a1a4a4d1dc5554941301eb11f0149b0b2fe5e22d6dbd8efc7c036bad327da"
+    ],
+    "src/solarwm/backends/ltx25/torch_inference.py": [
+      "upstream",
+      "1b53e5ccab13c409a19127377e424b9c260388bb53d7f7fb1ee884068a369cde"
+    ],
+    "src/solarwm/backends/ltx25/torch_model.py": [
+      "upstream",
+      "ffd3f2e2ef1c6838f9ac7808849991bfccdd5ac2e338b8f910c186f8c5960cb5"
+    ],
+    "src/solarwm/backends/ltx25/torch_prope.py": [
+      "upstream",
+      "62dfe71def81a345e035d78d7b71c8fe22c8f5667b6c9a9184b9e7c2d9231f04"
+    ],
+    "src/solarwm/backends/ltx25/torch_raw.py": [
+      "upstream",
+      "62dccdf259691748b6915b200bf8727b2ef22770d8e6557a3ace824b2b013234"
+    ],
+    "src/solarwm/backends/ltx25/torch_training.py": [
+      "upstream",
+      "b6495e3ed770a75162c655e848cb7d2100f20f7c557c52059f1602c8ea08a226"
+    ],
+    "src/solarwm/backends/ltx25/torch_validation.py": [
+      "upstream",
+      "2cae55d32bc1cd16ddab2e5acdcca1c7f557112ffab665db8764b9d0a3d9c4e5"
+    ],
+    "src/solarwm/backends/minimax_h3/__init__.py": [
+      "upstream",
+      "4cc00f2968da8b13e519e553d43003dc7700a73f80c621155114da84b876366a"
+    ],
+    "src/solarwm/backends/minimax_h3/_nextgan/PROVENANCE.json": [
+      "overlay",
+      "566008892ab641c5cd7924e96273ef70eac8821619113779a188164957c34c91"
+    ],
+    "src/solarwm/backends/minimax_h3/_nextgan/__init__.py": [
+      "overlay",
+      "271547df7e63ee4ebf1fd17a1fef2948732576ba581e5375e6596fb099a31851"
+    ],
+    "src/solarwm/backends/minimax_h3/_nextgan/nextgan/__init__.py": [
+      "overlay",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "src/solarwm/backends/minimax_h3/_nextgan/nextgan/modality_reduction.py": [
+      "overlay",
+      "a09ad28da98812df35e128e60fea7ad05c6c1d7e7209dbc2a267a8b86dde1c77"
+    ],
+    "src/solarwm/backends/minimax_h3/_nextgan/nextgan/objectives.py": [
+      "overlay",
+      "99ef6b52eb19ad2beeee5237a422d726e7527b3dcefed0367aa592c12a7d8962"
+    ],
+    "src/solarwm/backends/minimax_h3/_nextgan/nextgan/tracker.py": [
+      "overlay",
+      "6a41c5760449cb05d895cae1a43e211699a9d4570299e4e560e96d64389b2a77"
+    ],
+    "src/solarwm/backends/minimax_h3/_nextgan/nextgan/types.py": [
+      "overlay",
+      "b9e1402722a33685e5fd5465baaa3bd808f8e2ad762129dbd5e264efc268ab1d"
+    ],
+    "src/solarwm/backends/minimax_h3/_nextgan/nextgan2/__init__.py": [
+      "overlay",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "src/solarwm/backends/minimax_h3/_nextgan/nextgan2/objectives.py": [
+      "overlay",
+      "a2a74cd04cf36b8c11e5323db33b71ba8f12ea467e1ac9a7b2fce232509e2b3f"
+    ],
+    "src/solarwm/backends/minimax_h3/_nextgan/nextgan2/tracker.py": [
+      "overlay",
+      "a57b6d3225ed3f58ced4398c0b9e2a9ea8da711c158e2056cfae451d8ed0124d"
+    ],
+    "src/solarwm/backends/minimax_h3/anyflow_conditioning.py": [
+      "upstream",
+      "7c85d26c0e2e22606162256288730dbc126fb2464802e400eb27c98f14c9c64d"
+    ],
+    "src/solarwm/backends/minimax_h3/anyflow_loss.py": [
+      "upstream",
+      "c5831185ea690793078534a9357be92bd8fc0f5f38fbca22993f0a622a783952"
+    ],
+    "src/solarwm/backends/minimax_h3/artifacts.py": [
+      "upstream",
+      "67889b8e147fcb4cfc15bb25531cf424e6a555db8aaf73c6668239c0ff8237d9"
+    ],
+    "src/solarwm/backends/minimax_h3/backend.py": [
+      "upstream",
+      "47092e325da53a4abfd07b502669021f43f475c5ab42edd46ca3717046a2e34b"
+    ],
+    "src/solarwm/backends/minimax_h3/camera.py": [
+      "upstream",
+      "8247c1443fc033d1b5d5bf428f29827618b2fdeec516e2cd64079fa1b00bb113"
+    ],
+    "src/solarwm/backends/minimax_h3/codec.py": [
+      "upstream",
+      "87f2073cbb3bb6e1992d39bcdc1a21c5ac0ee91150ca5262bdeac5d7592098b5"
+    ],
+    "src/solarwm/backends/minimax_h3/config.py": [
+      "overlay",
+      "3c647e4e8a160c4c26482ec22efef2c500a510288473e405eebac31fba9de877"
+    ],
+    "src/solarwm/backends/minimax_h3/demo_conditions.py": [
+      "upstream",
+      "40743c5f6dd1eefaba2d26cf31169d8a74dc1f2155b44d5b3bc960cabfa02206"
+    ],
+    "src/solarwm/backends/minimax_h3/diffusers_compat.py": [
+      "upstream",
+      "cfb59b95965e110efdf0956431c63cde3147f2ccb4324d8489cd49ee08e80707"
+    ],
+    "src/solarwm/backends/minimax_h3/distributed.py": [
+      "overlay",
+      "5e0ced09b8d64425c4eef3db9a57fbf12e92ad578f96c95596f03fc1545c03e2"
+    ],
+    "src/solarwm/backends/minimax_h3/ema.py": [
+      "upstream",
+      "28ff07c33eea720c4f800513fb30f06de1e08a55dbae8121a6308805b13936dd"
+    ],
+    "src/solarwm/backends/minimax_h3/flow.py": [
+      "upstream",
+      "f50c6e05e7dd23d9cc5905c47a96f1e2d874b95b202a98b284fe6244c3cf0032"
+    ],
+    "src/solarwm/backends/minimax_h3/fsdp.py": [
+      "upstream",
+      "2b649e930ab0c4eb4fb3f0ca666d2f884b2fc4d2ae52c7bcf053a9426061f042"
+    ],
+    "src/solarwm/backends/minimax_h3/full_inference.py": [
+      "upstream",
+      "7f11871b6f78253f19456d056a0156aac634221d1e9549b925e2a0ecb4a3aa23"
+    ],
+    "src/solarwm/backends/minimax_h3/full_length.py": [
+      "upstream",
+      "cc9dc25206fd23aa0be104469f7551ed04b7bf9450f19a3f58bec09a91feb76a"
+    ],
+    "src/solarwm/backends/minimax_h3/geometry.py": [
+      "upstream",
+      "3d17d2077e44a5ceaddeafb5a86b5027ca65330d45c627fbc4460fc80b353fa4"
+    ],
+    "src/solarwm/backends/minimax_h3/inference.py": [
+      "upstream",
+      "9992eff253ed428c5543b771911b456f3bd6bafe4080b59a73bb944be5a345d0"
+    ],
+    "src/solarwm/backends/minimax_h3/layout.py": [
+      "upstream",
+      "64edb57b50bf9bf15e9919768d775cbfdd03394fe25b66c929c8941787d9049b"
+    ],
+    "src/solarwm/backends/minimax_h3/lora.py": [
+      "upstream",
+      "63eef022a1d45d4ae4e29479b38df1afb9528b8a1e986118a05a71e5542ced12"
+    ],
+    "src/solarwm/backends/minimax_h3/mask.py": [
+      "upstream",
+      "b73defdf2b6e1ab507ffe47c8607675f67393889f4bb7a2da08fc3968fa095a7"
+    ],
+    "src/solarwm/backends/minimax_h3/model.py": [
+      "overlay",
+      "fcd3bdc524dff78fea5bbdad57a7d8af56a544d9bb9d1d3e756d78c5d4d63ef5"
+    ],
+    "src/solarwm/backends/minimax_h3/nextgan_config.py": [
+      "overlay",
+      "cae7768bd1ec90376170c886853afb3e075baf9764fcac5cd11de2d46eeb8002"
+    ],
+    "src/solarwm/backends/minimax_h3/nextgan_features.py": [
+      "overlay",
+      "3cd2ee168f990cbf6567bb4fa39b18ca2b6ede5adb9786253af476976fbb9f89"
+    ],
+    "src/solarwm/backends/minimax_h3/nextgan_parallel.py": [
+      "overlay",
+      "a57ae8f94b45094fa424d1da1915f7d162026e25aa68070844b389207d4a5139"
+    ],
+    "src/solarwm/backends/minimax_h3/nextgan_pooling.py": [
+      "overlay",
+      "dcee81ce21266748b30e8c0271e61f63526a1d0b745309e86a526ead61fb3d50"
+    ],
+    "src/solarwm/backends/minimax_h3/nextgan_runtime.py": [
+      "overlay",
+      "74d1354cb329028a5f7fc4a9fdf9313695ad4fd70f9a51c68763e9cdb504b83a"
+    ],
+    "src/solarwm/backends/minimax_h3/nextgan_tracker.py": [
+      "overlay",
+      "fc49a7802adc9190924a53522912e8c1703db5a189970552fd85ff86cc86e219"
+    ],
+    "src/solarwm/backends/minimax_h3/official_codec.py": [
+      "upstream",
+      "38da2c4295c9d28ef6dc8529a082a1d8c37410dc16eb1450aa8288c5310321de"
+    ],
+    "src/solarwm/backends/minimax_h3/optimizer.py": [
+      "upstream",
+      "906f52d591ae7638ff1eb382c9bf6c70d83f42efe1b559821a401926acb3691e"
+    ],
+    "src/solarwm/backends/minimax_h3/optional.py": [
+      "upstream",
+      "b282ffb4b73a0014554c8143a12cb595b523490eeeae7c1bad0c8b48a704c94f"
+    ],
+    "src/solarwm/backends/minimax_h3/preencode_runner.py": [
+      "upstream",
+      "288dc5766e11b40d3b3caedabfbb1c5cd1e5ac2c8c3e5c5f67fdc4fafb219dc9"
+    ],
+    "src/solarwm/backends/minimax_h3/raw_data.py": [
+      "upstream",
+      "495eefb39ab1ef35924c15290f16701bbe432fc1c560ab0ec56301dc5d10d6bd"
+    ],
+    "src/solarwm/backends/minimax_h3/runtime.py": [
+      "overlay",
+      "738fd4e0120a8a3a527119786402bf1a0c42283b30a07ac489ee9089afb02f27"
+    ],
+    "src/solarwm/backends/minimax_h3/sgf.py": [
+      "upstream",
+      "0384018bc2cc1ea50b74e64080756c2d73bb37b3adfe469e753bd775ce104c04"
+    ],
+    "src/solarwm/backends/minimax_h3/sgf_attention.py": [
+      "upstream",
+      "3eacc2effd9cf2621337775d90735585633b11d09c2f9aa3d7c7e24a7f94f6d2"
+    ],
+    "src/solarwm/backends/minimax_h3/sgf_rollout.py": [
+      "upstream",
+      "93b3405d1faa82ae47901400e26aad7e96f4c02854ddc2a2b979388be13be0db"
+    ],
+    "src/solarwm/backends/minimax_h3/source_length_cache.py": [
+      "upstream",
+      "304143bbe11049bac7478c8a84beb54500ed1ecfc1baf84bfbeac41abdd5bd04"
+    ],
+    "src/solarwm/backends/minimax_h3/stage0p5.py": [
+      "upstream",
+      "7af3764f960090f90d9c9f3f829fc6ea82a2fd1305e375f791bddef1fdb76d3a"
+    ],
+    "src/solarwm/backends/minimax_h3/stage1.py": [
+      "upstream",
+      "a7f47b95402b15b24d0f0dd2071b16a6f0f9a8825cb0c316796112062564e3b1"
+    ],
+    "src/solarwm/backends/minimax_h3/stage1_sampling.py": [
+      "upstream",
+      "7875ccfea00677aeb099d31961a2a279b3df62a5c696acbc18758637ebe80ed4"
+    ],
+    "src/solarwm/backends/minimax_h3/stage2.py": [
+      "upstream",
+      "9318dd5d49d0651d32a6d1f822eed9f2d741dcdf3b3cfeb2f43e08042cadf74e"
+    ],
+    "src/solarwm/backends/minimax_h3/stage2_runtime.py": [
+      "overlay",
+      "1f1b0edf7a991d030c5847f275f32a30f5daa9962f89c53052b584f2e423effd"
+    ],
+    "src/solarwm/backends/minimax_h3/stages.py": [
+      "overlay",
+      "06643c43f375b2010f608265ef90405972bd0dab9058ba4a43a7ad6be6bcb54c"
+    ],
+    "src/solarwm/backends/minimax_h3/stream_decode.py": [
+      "upstream",
+      "3eabb2cb390214609da12aff420e6f46f226e2fc368a985024969a221083eaac"
+    ],
+    "src/solarwm/backends/minimax_h3/torch_flow.py": [
+      "upstream",
+      "ffce163c7bdabe1b2c05f6c386b0cabd80e11d02f7e068edfcc864ed4a24c2af"
+    ],
+    "src/solarwm/backends/minimax_h3/torch_geometry.py": [
+      "upstream",
+      "e3756de06f89379392d9d48a4d234d62a452c4372a20d8c1b110b85cfbf97f70"
+    ],
+    "src/solarwm/backends/minimax_h3/torch_layout.py": [
+      "upstream",
+      "6f5e196caa16c0be85db2153f7d4a86d64c6e8e1b09d2b728714a28e7bc7e030"
+    ],
+    "src/solarwm/backends/minimax_h3/torch_mask.py": [
+      "upstream",
+      "fefc9d5f06e7802f1c15e4cc25c9fa555731aede68ac887c42faab0fed018b32"
+    ],
+    "src/solarwm/backends/minimax_h3/torch_prope.py": [
+      "upstream",
+      "7df70405e1223c362da82e50bf2fb80ca65f8c88f0ef1ffb1c7ac0e8b282bdfc"
+    ],
+    "src/solarwm/backends/minimax_h3/validation_inputs.py": [
+      "overlay",
+      "34bb55208e013e331a9b4003fd01df4d161d1801a647eaa93a53a1643ff9aad7"
+    ],
+    "src/solarwm/backends/minimax_h3/validation_stream.py": [
+      "upstream",
+      "2d1405c45d509299c6cdd28f31c5ee4adec57591cfe0f012fb25efde42c4385a"
+    ],
+    "src/solarwm/backends/minimax_h3/weights.py": [
+      "overlay",
+      "18f43e812e816015c56f2a1d58479f670b9e65f9b4eb94660d2d95e6d6c5e497"
+    ],
+    "src/solarwm/backends/registry.py": [
+      "upstream",
+      "518228cab8cd9260f8dea3400d0adc83e2b37cb77d80ad683d2d3daa7591e110"
+    ],
+    "src/solarwm/backends/wan22/__init__.py": [
+      "upstream",
+      "72ab2359b454b391d81bf11319c7bbc056ed2987e0d6b7745163330c6ad3ccb9"
+    ],
+    "src/solarwm/backends/wan22/anyflow.py": [
+      "upstream",
+      "add9a0601912f5d7aa831edf4d948c6f74d55a83bb04694b37b50292311cff3f"
+    ],
+    "src/solarwm/backends/wan22/backend.py": [
+      "upstream",
+      "801775acaaaa132170f7fccb1fae96a0eab1ab1a178f214db9ed70ccef9765f4"
+    ],
+    "src/solarwm/backends/wan22/codec.py": [
+      "upstream",
+      "2e96781645de227b29de9377938e8c6d4b1d8410d3c9a7a927e9678119c0496f"
+    ],
+    "src/solarwm/backends/wan22/contracts.py": [
+      "upstream",
+      "dd875c4c6ec82c309d605953e1741e92cb798265e7d8c6920b827043c8070b62"
+    ],
+    "src/solarwm/backends/wan22/generation.py": [
+      "upstream",
+      "7e34302883031fb5e14c70721726c11a7994c19976338f49cf8be85c55343306"
+    ],
+    "src/solarwm/backends/wan22/objectives.py": [
+      "upstream",
+      "df2d72ff311ad5b9dca8dd841df3ec10fa3d81f844c0eee127a52553bfd62d41"
+    ],
+    "src/solarwm/backends/wan22/runtime/__init__.py": [
+      "upstream",
+      "72598b164b6c2af7445d18dd716b828ca6c7155f94eb4b81d8dfaf4fec64ed24"
+    ],
+    "src/solarwm/backends/wan22/runtime/architectures/__init__.py": [
+      "upstream",
+      "d482b0a07e7b45623b31f0b92a1b2990f63adedc032b6b572713d12730429d61"
+    ],
+    "src/solarwm/backends/wan22/runtime/architectures/i2v_a14b.json": [
+      "upstream",
+      "a0d4439f6b1f818313c41e409c4e5cf625f98e7d1f9ef30d3849ed26c52f6cf1"
+    ],
+    "src/solarwm/backends/wan22/runtime/architectures/ti2v_5b.json": [
+      "upstream",
+      "b8dd8cb01af767f4cd6bce98b9dd16e28acb9870878c627401952020da211eb4"
+    ],
+    "src/solarwm/backends/wan22/runtime/assets.py": [
+      "upstream",
+      "81a7afb46eb67d3e61f5b0720677fa4367ce57ce0b8a195e2ab56af1329ecaa8"
+    ],
+    "src/solarwm/backends/wan22/runtime/camera.py": [
+      "upstream",
+      "db2875217cf2a512914066dd789d6db85e5ebbe5d61c0d5a3b6a3ce1aad6faa0"
+    ],
+    "src/solarwm/backends/wan22/runtime/checkpoint.py": [
+      "upstream",
+      "8759e0fe866b87df214dededa32879a7db5ce9f6933554ed871c5fff0aff36c1"
+    ],
+    "src/solarwm/backends/wan22/runtime/codec.py": [
+      "upstream",
+      "fd23c6a9727d8424c867aa6ccc4a7dcbe2819b6622c5cf98ae39566a5b2ceb3f"
+    ],
+    "src/solarwm/backends/wan22/runtime/components.py": [
+      "upstream",
+      "7d86d9af3881cffc72c8266cb2e6fce1eb412c60fb1020dd2ad4b46504b55637"
+    ],
+    "src/solarwm/backends/wan22/runtime/data.py": [
+      "upstream",
+      "1c27b6475d7d52ab7b02ad89fe7db3aa427aad5eebebdbf8e60e3e8e6b77ab3c"
+    ],
+    "src/solarwm/backends/wan22/runtime/distributed.py": [
+      "upstream",
+      "49764848b1dc048d00598d51a23225712e9411750797c6e59e32448dc2695547"
+    ],
+    "src/solarwm/backends/wan22/runtime/inference.py": [
+      "upstream",
+      "38291d4f534f2aa4d39b9bfff36826aa463533553583ce185f072aa21277736e"
+    ],
+    "src/solarwm/backends/wan22/runtime/loader.py": [
+      "upstream",
+      "5ccbb9f5f2bcae85269c6b568e33502d09a88c792185a666b9feeccdad9ac684"
+    ],
+    "src/solarwm/backends/wan22/runtime/modeling/NOTICE.md": [
+      "upstream",
+      "1d616dcb645c647abeab822c0ae364e770d688a12a056b12404753a680020dce"
+    ],
+    "src/solarwm/backends/wan22/runtime/modeling/__init__.py": [
+      "upstream",
+      "9bc1c2f433908c6e9cbf026b07423ae3b93e3285d261f03d1ea9834809a6fd20"
+    ],
+    "src/solarwm/backends/wan22/runtime/modeling/attention.py": [
+      "upstream",
+      "455a53da95e695415a41f7cbe67cd28807aab4dfc1083793478ce6279b861efe"
+    ],
+    "src/solarwm/backends/wan22/runtime/modeling/camera_prope.py": [
+      "upstream",
+      "f9d341d53485dd627d35b38ea89a629a22d37b6aca1e5633dd20f52564838c74"
+    ],
+    "src/solarwm/backends/wan22/runtime/modeling/causal_model.py": [
+      "upstream",
+      "716c7a02c1664f595af7283c6b8b63aa1a53a2fddfb50b7361b683e18dc23848"
+    ],
+    "src/solarwm/backends/wan22/runtime/modeling/model.py": [
+      "upstream",
+      "07c3e0abd9311402115d0f7682c477afb1d5db5af534066787a20f2912b598ae"
+    ],
+    "src/solarwm/backends/wan22/runtime/modeling/t5.py": [
+      "upstream",
+      "fd339ffa091e7e9d3975636a8a87162695833eaaed0f8a0190e8c806713732d0"
+    ],
+    "src/solarwm/backends/wan22/runtime/modeling/tokenizers.py": [
+      "upstream",
+      "de8dc64185be707ef08c5330095afba19266f79409121eb28327b68c2394c2ec"
+    ],
+    "src/solarwm/backends/wan22/runtime/modeling/vae.py": [
+      "upstream",
+      "02ac90f2d7dd3c211276ab834673c8fc7012255aecfc18b72b37eb30d34b9d35"
+    ],
+    "src/solarwm/backends/wan22/runtime/preencode.py": [
+      "upstream",
+      "5fe034c3ec1e32ebd3c20cd85e6e46f0059c853cf5a488c190bd221f27265de5"
+    ],
+    "src/solarwm/backends/wan22/runtime/preencoded.py": [
+      "upstream",
+      "342b8c64996f1fde5990fd1948d1caf22cd5426b060a06366bb053031e92fa2c"
+    ],
+    "src/solarwm/backends/wan22/runtime/publication.py": [
+      "upstream",
+      "499ce597819ffedb22ebe0c90380ab374e989094d28a43a6c30993be256d02c7"
+    ],
+    "src/solarwm/backends/wan22/runtime/readiness.py": [
+      "upstream",
+      "e65a75b60acda39a08a17b49304edaeebe73bd6ea7a53fcda24dbe2c7683d70f"
+    ],
+    "src/solarwm/backends/wan22/runtime/scheduler.py": [
+      "upstream",
+      "823aa8724c5f299db10bc3d43aaf4603008bb8e2407aaf2cd58d5ea111f72a24"
+    ],
+    "src/solarwm/backends/wan22/runtime/sequence_parallel.py": [
+      "upstream",
+      "6f8c34e16a121c4bccc31f56ddf7b7eb815ebaba6813c677e643699f3595cb4f"
+    ],
+    "src/solarwm/backends/wan22/runtime/stage0p5.py": [
+      "upstream",
+      "68f1e57120997f2f5b815b3ea966839f82737a3d4ae4254642db852a846ed048"
+    ],
+    "src/solarwm/backends/wan22/runtime/stage1.py": [
+      "upstream",
+      "485292a2f2946760ef7d6fc2139c41b56b205975c4f2cb54521c18a814717310"
+    ],
+    "src/solarwm/backends/wan22/runtime/stage1_anyflow.py": [
+      "upstream",
+      "9084a84c4e8d24d18700b72faddb69f12585d15f21ba772a84cf19d86dde50cf"
+    ],
+    "src/solarwm/backends/wan22/runtime/stage2.py": [
+      "upstream",
+      "10e59b88998380aad4f1404f2034879b4dde73d73bee54f9ecdd3bbab4c2899e"
+    ],
+    "src/solarwm/backends/wan22/sgf.py": [
+      "upstream",
+      "7fb63828f5140421d4f3961ead1d41a14f6d18aa80ee971f9535dd3e8b02b700"
+    ],
+    "src/solarwm/backends/wan22/windows.py": [
+      "upstream",
+      "e652ee7d83c8a10f43ab8c2110ffe539eac70860c1b0d4ecc7ff4b763ee00fd9"
+    ],
+    "src/solarwm/checkpoint/__init__.py": [
+      "upstream",
+      "3f862f280a1dd29e3726268f84d43853bc14524b1af266c081d401f25a101ea6"
+    ],
+    "src/solarwm/checkpoint/store.py": [
+      "upstream",
+      "7710248389a2480dade90a3e129222f97d14240f0b5ee53dcb2a8f379251e750"
+    ],
+    "src/solarwm/cli.py": [
+      "upstream",
+      "e59a3bd6b781c00b90161c7c2cd4005559754c44e8bce685e803f4ceff75a6ec"
+    ],
+    "src/solarwm/config/__init__.py": [
+      "upstream",
+      "60726f693a64fd14929bbf365e6a1d9d2e76375c7e8e2530cb1f27d4f42eea7d"
+    ],
+    "src/solarwm/config/loader.py": [
+      "upstream",
+      "c306b4135cf87fe517b982420f8609e9f098278f7c47b61769e8a16111044d07"
+    ],
+    "src/solarwm/config/routes.py": [
+      "overlay",
+      "83d076cf0ec91293da37ed95e6e63caa3dec42f29fbd98d967b06474d10d9f86"
+    ],
+    "src/solarwm/data/__init__.py": [
+      "upstream",
+      "3d7a3376f16d091bc10fcfce05111e219e9343963c89efb84359ac1a45618f12"
+    ],
+    "src/solarwm/data/archive.py": [
+      "upstream",
+      "7af15a8c24c46f2ecaf4fe2c29d5bff2cbe68a6e80eb90a173e1231fe90989ae"
+    ],
+    "src/solarwm/data/camera.py": [
+      "upstream",
+      "d79a4e65748c33ae1faed8b0bb54434d641ea8cbdd3dc3f249c4f27414cad39f"
+    ],
+    "src/solarwm/data/index.py": [
+      "upstream",
+      "7669d09e68a6f5665b5051b8948d5036b3806a5c6af511178d8e6d0a25552b12"
+    ],
+    "src/solarwm/data/prefetch.py": [
+      "upstream",
+      "669c7b41199b06e042a3d1e92ae84bf3e9a8521bcff0b3b401e1e2f2562b61f1"
+    ],
+    "src/solarwm/data/sampling.py": [
+      "upstream",
+      "6ac3e867087a31a356cb309e94a890133921446c1da7deb852e502e39e3a5c9e"
+    ],
+    "src/solarwm/data/transport.py": [
+      "upstream",
+      "a3d3fd881519b74fd8d06a380262cededf9982e79d67af0645135f821c9ebf2c"
+    ],
+    "src/solarwm/errors.py": [
+      "upstream",
+      "2b0cc2f2a805ffab04424f6a23e1c45bcfc5f68ed1e1073324fbad5c9505c99c"
+    ],
+    "src/solarwm/inference/__init__.py": [
+      "upstream",
+      "696d6cdc013c3d41d141886442b7d74dbeced9131daa7da024506b449a6ebf55"
+    ],
+    "src/solarwm/inference/comparison.py": [
+      "upstream",
+      "d8bb7b1aa17667516fac0674e2635d7ed1a6b7db3796a01b770115f79d963dbb"
+    ],
+    "src/solarwm/inference/engine.py": [
+      "upstream",
+      "8b01135fb64b2f3d8f9a44c0f97b91385a7c1329fd77b04b21ccb0973728c931"
+    ],
+    "src/solarwm/inference/validation_plan.py": [
+      "upstream",
+      "64a29b7042ebaf6baf2ba282d5c1a2ffdd18ca3cdaf6ab26fab36472e5f06d7d"
+    ],
+    "src/solarwm/preencode/__init__.py": [
+      "upstream",
+      "18ecc90aeb940ce1b53fecf18cf6f3e6cc5ebc4cfa63b7e786657d41ec21e34a"
+    ],
+    "src/solarwm/preencode/contracts.py": [
+      "upstream",
+      "65293403b03efc62e924ad7515700c5c60a7f5dd1d68d07cd8b7a0ce07dcac83"
+    ],
+    "src/solarwm/preencode/shards.py": [
+      "upstream",
+      "7db9986527bf1c4e23c7914a9da8a294100e62d64d0d66dc25aefc2f696114c4"
+    ],
+    "src/solarwm/runtime/__init__.py": [
+      "upstream",
+      "3cd0a7f14beed76e095b9842985e3812ddd4f685dd7c8883976e6392508397cd"
+    ],
+    "src/solarwm/runtime/create_only.py": [
+      "upstream",
+      "f37f67e67b26138a8f66ff57cddd0ec91dfc60bd48f06e0e3ead0af2fe5bd4b4"
+    ],
+    "src/solarwm/runtime/distributed.py": [
+      "upstream",
+      "4538b63e7bc39648888ad1d32aa18bc4852d06404849b973511156eb1d7ace89"
+    ],
+    "src/solarwm/runtime/images.py": [
+      "upstream",
+      "446bd1483b14e413bc42f6e500bb6241b79b5a36b9df10289b0b05558e02ca73"
+    ],
+    "src/solarwm/runtime/output_layout.py": [
+      "upstream",
+      "223aee82b3cd7c0a7a7621ba36697614430bc348c650d9b97d95940c5ff7486c"
+    ],
+    "src/solarwm/runtime/provenance.py": [
+      "upstream",
+      "d2ad8153959e2d68c2a1a0cb17c7370629fca0398bd1abf47ec9c4a113855d6d"
+    ],
+    "src/solarwm/runtime/randomness.py": [
+      "upstream",
+      "8191bfe5032dbf945d416dcb0fa9023448a8029df84cd985ff0db7dc9c24ec08"
+    ],
+    "src/solarwm/runtime/safe_state.py": [
+      "upstream",
+      "baae8b3efee470e1b7b655c3dcd2daf805bdd0dab1bcaf68462b8ceaac718c8b"
+    ],
+    "src/solarwm/runtime/serialization.py": [
+      "upstream",
+      "a6c4d2f3bb08268e11a2e07da1646ed4d606ebb91838c23938d61dfd3ab95f0d"
+    ],
+    "src/solarwm/runtime/topology.py": [
+      "upstream",
+      "17e2d929272550f9eeee28194c7f716b46691bfdc46f2a8f63819782b52f20e2"
+    ],
+    "src/solarwm/training/__init__.py": [
+      "upstream",
+      "bef3d11db3bcc2b02ad5dd62473eccb6e5ce2eb8b3c4c7ce15c0e43fc3b06915"
+    ],
+    "src/solarwm/training/anyflow.py": [
+      "upstream",
+      "263e05cad130062fa97445973b0f97652df16faec2beca4c324d0d0cb0684256"
+    ],
+    "src/solarwm/training/ema.py": [
+      "upstream",
+      "0ec6a3b42d44260569537617b99a51ee8d135576753d220ecfcdd228dc71b1b7"
+    ],
+    "src/solarwm/training/engine.py": [
+      "upstream",
+      "f44ab866b4a198fc779ee0b20695939f4a9e7110217e4fd99dd5ec3a4f5c04e6"
+    ],
+    "src/solarwm/training/optim.py": [
+      "upstream",
+      "1f7bd4a141caf78b60b67341c2bc268eac527dcfe5232bb15c211bb24f8a8400"
+    ],
+    "src/solarwm/training/schedule.py": [
+      "upstream",
+      "bd9a3a967b96b4dd26dde1a1d095fe2e8e345452139f06a34e4ebfde992d503f"
+    ],
+    "src/solarwm/training/sgf.py": [
+      "upstream",
+      "fd55f03d12341c301b333fc71c09281bab58085712321446dd7364f97291bcfb"
+    ],
+    "src/solarwm/version.py": [
+      "upstream",
+      "f94613a4af2546ecdcc3d0445a47411f22624bfbe3be0d0fd3a5a8db1b3efaeb"
+    ]
+  },
+  "upstream_docs": {
+    "README.md": "ad1fd44acab6e330f96d9aaee03e51c5898b760965563b7138a94d476a09ab0d",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "29d4e8e7bdc156424e1f82e88cd65c22d3ecd81ce9ac4956b8ed06a284cf1b60"
+  }
+}

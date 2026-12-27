@@ -1,0 +1,27 @@
+# VBench dependencies installed into the existing project .venv.
+# torch/torchvision/transformers are intentionally provided by pyproject.toml.
+numpy>=1.26,<2
+timm>=1.0,<=1.0.12
+Pillow
+matplotlib
+wheel
+cython
+tensorboard
+scipy>=1.15.0
+pandas>=2.0.0
+opencv-python
+scikit-learn
+scikit-image
+openai-clip
+decord
+requests
+pyyaml
+easydict==1.13
+pyiqa
+lvis
+fairscale>=0.4.4
+fvcore
+urllib3
+boto3
+omegaconf
+pycocoevalcap

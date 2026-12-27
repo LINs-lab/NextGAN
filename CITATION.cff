@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use NextGAN in your research, please cite the paper below."
-title: "NextGAN: Towards Simple and Scalable GAN Training for Image and Video Generation"
+title: "NextGAN and NextGAN2.0"
 type: software
 authors:
   - family-names: Lou

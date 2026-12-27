@@ -1,0 +1,82 @@
+experiment:
+  save_dir: ${PAPER_RUNS}/vector-complete
+  resume: ''
+  init_weights: ${PAPER_INIT}
+runtime:
+  nproc_per_node: 8
+  seed: 42
+  deterministic: false
+data:
+  name: in1k_latent
+  data_dir: ${PAPER_LATENTS}
+  resolution: 256
+  num_classes: 1000
+  num_workers: 8
+latent:
+  decoder_type: vavae
+  channels: 32
+  downsample_ratio: 16
+  multiplier: 1.0
+  decoder_path: ${PAPER_VAE}
+  stat_path: ${PAPER_STATS}
+network:
+  name: dit_xl_1
+  params:
+    input_size: 16
+    in_channels: 32
+  adapter:
+    source_prediction_type: velocity
+    source_interpolation_direction: data_to_noise
+    target_prediction_type: x
+    target_interpolation_direction: data_to_noise
+method:
+  name: gan
+  params:
+    trainer:
+      critic_steps: 1
+      gen_lr: 1.0e-05
+      discriminator_lr: 5.0e-05
+      ema_decay: 0.999
+      t_sampling:
+      - 1.0
+      grad_accum_steps: 1
+      loss_mode: field_vector_full_payoff
+      grad_penalty_norm: sum
+      field_interpolation: random
+    discriminators:
+    - representor:
+        arch: mae_b
+        input_size: 224
+        ckpt_path: ${DM_MODEL_ZOO}/pretrained/mae/vit_base_patch16_224.mae.pth
+      params:
+        loss_weight: 1.0
+    - representor:
+        arch: siglip2_b
+        input_size: 256
+        ckpt_path: ${DM_MODEL_ZOO}/pretrained/siglip2/siglip2-base-patch16-256
+      params:
+        loss_weight: 1.0
+    - representor:
+        arch: resnet18
+        input_size: 224
+        ckpt_path: ${DM_MODEL_ZOO}/pretrained/resnet/resnet18-f37072fd.pth
+      params:
+        loss_weight: 1.0
+training:
+  batch_size: 32
+  total_steps: 100000
+  bf16: true
+  log_every: 50
+  vis_every: 5000
+  save_every: 2500
+evaluation:
+  checkpoint: ${PAPER_RUNS}/vector-complete/gan_step_100000.pt
+  weights: ema
+  batch_size: 256
+  num_images: 50000
+  seed: 1
+  dtype: bf16
+  models:
+  - inception
+  no_prc: true
+  eval_mmd: false

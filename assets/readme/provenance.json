@@ -11,6 +11,64 @@
       "width": 2400,
       "height": 1122,
       "processing": "Rasterized the original single-page paper figure to a 2400-pixel-wide PNG without content edits."
+    },
+    {
+      "file": "nextgan-particle-flow.gif",
+      "source": "NextGAN and NextGAN2.0 synthetic 2D illustration",
+      "sha256": "4bb7072b49e50cba8fe00244e17d124fed868492b2fc6c80bb04ebdede09de3d",
+      "width": 864,
+      "height": 486,
+      "frames": 333,
+      "duration_ms": 26640,
+      "processing": "Rendered eight alternating updates on 96 generated and 96 real points with matched initial conditions. The side by side view shows critic regression, generator objectives and the feature-space correction in the third round."
+    },
+    {
+      "file": "nextgan-fields.jpg",
+      "source": "NextGAN and NextGAN2.0 synthetic 2D illustration",
+      "sha256": "6562e673abe8071b7e03f56f7df6124bc87fd9132f70a2b8c7a522366c071a38",
+      "width": 1600,
+      "height": 900,
+      "processing": "Still from the third critic update at 7.1 s for the side by side view."
+    },
+    {
+      "file": "nextgan-particle-flow-mobile.gif",
+      "source": "NextGAN and NextGAN2.0 synthetic 2D illustration",
+      "sha256": "115c6a3366d9a8e162c6ff09f1034764afffa71e8e45f9a0418040c761f7013b",
+      "width": 448,
+      "height": 862,
+      "frames": 333,
+      "duration_ms": 26640,
+      "processing": "Rendered eight alternating updates on 96 generated and 96 real points with matched initial conditions. The stacked view shows critic regression, generator objectives and the feature-space correction in the third round."
+    },
+    {
+      "file": "nextgan-fields-mobile.jpg",
+      "source": "NextGAN and NextGAN2.0 synthetic 2D illustration",
+      "sha256": "c6a58c05356485136e312b82b6c87044631be1daba7f82a238f3cc3933fa1a5e",
+      "width": 800,
+      "height": 1540,
+      "processing": "Still from the third critic update at 7.1 s for the stacked view."
+    },
+    {
+      "file": "nextgan-feedback.jpg",
+      "source": "NextGAN and NextGAN2.0 synthetic 2D illustration",
+      "sha256": "0f89a5b051e404160d11d68c77db1e7f6cba5edca740958cd000a08dc3074171",
+      "width": 1600,
+      "height": 900,
+      "processing": "Still at 10.4 s showing the generator signal in round three."
+    },
+    {
+      "file": "nextgan-paper.svg",
+      "source": "Project title and paper status",
+      "sha256": "8ec9d251f003b54d2154d013ce2895fe4ec16e2c5ce2877956c3399f1689ef02",
+      "width": 215,
+      "height": 26
+    },
+    {
+      "file": "nextgan2-paper.svg",
+      "source": "Project title and paper status",
+      "sha256": "946981002329e3fb3f63636d86eeca85272de6596971d9e5cfee82442c6974bd",
+      "width": 215,
+      "height": 26
     }
   ],
   "imagenet_reproduction": {
@@ -61,5 +119,22 @@
       "inception_score": 212.9616,
       "checkpoint_sha256": "15785d516b2f4f01fcc8213a4c8d668a2855377ff365d1a4cffdd47b188c965c"
     }
+  },
+  "video": {
+    "file": "nextgan-overview.mp4",
+    "title": "One game, two fields",
+    "source": "NextGAN and NextGAN2.0 project film, v10",
+    "source_sha256": "1ee4c5fe2c6a41f414affc6b6745903832c0f598f355e070b7878056ea2692b2",
+    "sha256": "553132f3d78f2340fa61fa75e44ca270ed731352d81dccd018f979ce3393ba51",
+    "width": 1280,
+    "height": 720,
+    "frames": 2736,
+    "fps": 24,
+    "duration_ms": 114000,
+    "subtitles": [
+      "en",
+      "zh"
+    ],
+    "processing": "Full-length H.264/AAC version with English narration, model-generated audio in the four MiniMax-H3 clips and two selectable subtitle tracks. The training demonstration uses a 2D simulation."
   }
 }

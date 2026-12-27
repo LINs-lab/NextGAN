@@ -1,0 +1,2 @@
+# ComfyUI supplies PyTorch.
+safetensors>=0.4.2
