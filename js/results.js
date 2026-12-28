@@ -68,7 +68,7 @@
         wan: ["wan", "Wan adapters"],
         h3: ["h3", "H3 adapters"],
       }[key];
-      const files = "https://huggingface.co/LINs-lab/NextGAN/tree/main/" + folder;
+      const files = "https://huggingface.co/LINs-lab/NextGAN-Models/tree/main/" + folder;
       const code = "https://github.com/LINs-lab/NextGAN/tree/main/" + folder;
       const markup = '<a class="text-link" href="' + files +
         '" target="_blank" rel="noopener">' + model + ' ↗</a>' +
