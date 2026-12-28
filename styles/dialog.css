@@ -1,0 +1,90 @@
+dialog {
+  width: min(1100px, 94vw);
+  max-height: 94svh;
+  background: var(--night);
+  color: inherit;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #010407dc;
+  backdrop-filter: blur(14px);
+}
+.dialog-tools {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 1;
+}
+.dialog-close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 42px;
+  height: 42px;
+  font-size: 28px;
+  background: #051120c4;
+  border-radius: 50%;
+}
+.dialog-layout video {
+  width: 100%;
+  height: min(68svh, 710px);
+  background: black;
+  object-fit: contain;
+}
+.dialog-layout .wide-clip {
+  aspect-ratio: 7 / 4;
+  height: auto;
+  max-height: min(68svh, 710px);
+}
+#prompt-credit:empty {
+  display: none;
+}
+#prompt-credit:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 14px;
+}
+.dialog-copy div {
+  text-wrap: balance;
+}
+.dialog-copy {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px 0;
+  font-size: 15px;
+  color: var(--quiet);
+}
+.dialog-copy span:first-child {
+  color: white;
+}
+dialog details {
+  padding: 14px 22px 20px;
+}
+dialog summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+dialog details p {
+  margin-top: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 80ch;
+  color: var(--quiet);
+}
+body.no-scroll {
+  overflow: hidden;
+}
+@media (max-width: 600px) {
+  .dialog-copy {
+    font-size: 13px;
+  }
+  .dialog-layout video {
+    height: 60svh;
+  }
+}

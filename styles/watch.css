@@ -1,0 +1,293 @@
+/* Stay with the site's Archivo, navy and glacier-blue palette. */
+#watch {
+  display: grid;
+  grid-template-columns: var(--player-columns);
+  gap: var(--column-gap);
+  align-items: start;
+}
+.watch-stage, .watch-side, .watch-info { min-width: 0; }
+.watch-stage { scroll-margin-top: 10px; }
+.watch-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 7 / 4;
+  border-radius: 12px;
+  background: var(--slate);
+}
+#watch-film, #watch-surface {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+#watch-film { object-fit: contain; }
+#watch-surface { display: grid; place-items: center; }
+#watch-surface:focus-visible { outline-offset: -4px; }
+#watch-surface .circle {
+  width: 62px;
+  height: 62px;
+  background: #04101f70;
+}
+#watch-surface svg { width: 24px; height: 24px; }
+#watch-surface.playing .circle { display: none; }
+.watch-stage:fullscreen {
+  padding: 0 max(18px, 3vw);
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: #000;
+}
+.watch-stage:fullscreen .watch-screen {
+  height: 100%;
+  aspect-ratio: auto;
+  background: #000;
+}
+.watch-controls, .watch-bar, .watch-arrows, .watch-links,
+.watch-controls button, .watch-arrows button, #watch-auto {
+  display: flex;
+  align-items: center;
+}
+.watch-controls {
+  gap: 16px;
+  padding: 13px 0 0;
+  font-size: 14px;
+}
+.watch-controls button, .watch-arrows button {
+  height: 42px;
+  min-width: 32px;
+  justify-content: center;
+}
+.watch-controls button:hover, .watch-arrows button:hover { color: var(--blue); }
+#watch-sound {
+  display: inline-flex;
+  font-weight: 530;
+  color: var(--blue);
+  gap: 8px;
+  min-width: 154px;
+  font-size: 14px;
+  border-radius: 100px;
+  background: #13293a;
+  height: 37px;
+}
+#watch-sound:hover { background: #203c51; color: var(--white); }
+#watch-sound svg { width: 18px; height: 18px; }
+#watch-sound[aria-pressed="true"] { background: var(--blue); color: #071420; }
+#watch-time, #watch-index {
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.watch-wave {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  position: relative;
+  --t: 0%;
+}
+.watch-wave svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+  color: #486076;
+}
+.watch-wave use { stroke: var(--blue); }
+.watch-wave::after {
+  position: absolute;
+  content: "";
+  height: 88%;
+  top: 6%;
+  width: 2px;
+  border-radius: 2px;
+  background: #e4f6ff;
+  left: var(--t);
+  pointer-events: none;
+}
+#watch-seek {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+}
+#watch-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2px;
+  height: 100%;
+  background: transparent;
+}
+#watch-seek::-webkit-slider-runnable-track { height: 100%; background: none; }
+#watch-seek::-moz-range-track { background: none; }
+#watch-seek::-moz-range-progress { background: none; }
+#watch-seek::-moz-range-thumb { width: 2px; background: none; border: none; }
+.watch-side {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 17px;
+}
+.watch-bar { justify-content: space-between; gap: 14px; }
+.watch-info .watch-bar { margin-top: -3px; }
+#watch-index { letter-spacing: .04em; }
+#watch-index b { font-size: 16px; font-weight: 550; color: var(--white); }
+.watch-count { display: flex; align-items: center; gap: 15px; }
+#watch-cue { font-size: 14px; color: var(--quiet); }
+#watch-cue.listening { color: var(--blue); }
+.watch-arrows { gap: 8px; }
+.watch-arrows button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.watch-arrows button:hover { background: var(--slate); }
+.watch-arrows svg { width: 17px; height: 17px; }
+#watch-title {
+  margin: 14px 0 11px;
+  font-weight: 530;
+  font-size: clamp(26px, 2.3vw, 39px);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+#watch-excerpt {
+  color: #c3d0df;
+  font-size: clamp(15px, 1.17vw, 18px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.watch-links { gap: 22px; margin-top: 8px; }
+.watch-links .text-link { font-size: 14px; min-height: 34px; }
+#watch-details[aria-expanded="true"] svg { transform: rotate(180deg); }
+#watch-download { color: var(--quiet); }
+#watch-download:hover { color: var(--white); }
+#watch-queue .watch-bar { margin-bottom: 10px; }
+#watch-queue h4 { font-size: 16px; font-weight: 540; margin: 0; }
+#watch-auto {
+  gap: 9px;
+  font-size: 14px;
+  min-height: 34px;
+  color: var(--quiet);
+}
+#watch-auto span {
+  display: inline-flex;
+  align-items: center;
+  width: 30px;
+  height: 18px;
+  padding-inline: 3px;
+  border-radius: 15px;
+  background: #334457;
+}
+#watch-auto span::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--white);
+}
+#watch-auto[aria-checked="true"] span { background: var(--blue); }
+#watch-auto[aria-checked="true"] span::before { margin-left: auto; background: #112537; }
+#watch-options {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+#watch-options button {
+  display: block;
+  position: relative;
+  border-radius: 8px;
+  background: var(--slate);
+  aspect-ratio: 7/4;
+  overflow: hidden;
+}
+#watch-options img { width: 100%; height: 100%; object-fit: contain; }
+#watch-options span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: end;
+  text-align: left;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 530;
+  line-height: 1.18;
+  background: linear-gradient(transparent 25%, #02070de6);
+  opacity: 0;
+  transition: opacity .16s;
+}
+#watch-options button:is(:hover,:focus-visible) span { opacity: 1; }
+#watch-full {
+  min-height: 0;
+  flex: 1 1 0;
+  max-height: clamp(260px,24vw,420px);
+  overflow-y: auto;
+  padding-right: 10px;
+  scrollbar-color: #46627b transparent;
+  color: #cedbe9;
+  font-size: 15px;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+#watch-raw { white-space: pre-wrap; user-select: all; }
+#watch-prompt strong {
+  color: var(--blue);
+  margin-right: 8px;
+  font-size: 14px;
+  font-weight: 540;
+}
+#watch-prompt p + p { margin-top: 9px; }
+#watch-original { margin-block: 12px; font-size: 14px; }
+#watch-original[aria-expanded="true"] { margin-top: 0; }
+#watch-credit { padding-bottom: 8px; }
+#watch-settings, #watch-credit {
+  font-size: 14px;
+  color: var(--quiet);
+  margin-top: 12px;
+}
+#watch-credit { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+#watch-credit a { display: inline; }
+#watch:has(#watch-details[aria-expanded="true"]) #watch-excerpt { display: none; }
+#watch:has(#watch-details[aria-expanded="true"]) .watch-side { justify-content: start; }
+@media (min-width: 961px) and (max-width: 1160px) {
+  #watch { gap: 24px; grid-template-columns: minmax(0,1fr) 300px; }
+  #watch-title { margin: 7px 0; font-size: 24px; }
+  #watch-excerpt { font-size: 14px; line-height: 1.38; }
+  .watch-side { gap: 8px; }
+  .watch-links { margin-top: 4px; }
+  #watch-queue .watch-bar { margin-bottom: 5px; }
+}
+@media (max-width: 960px) {
+  #watch { grid-template-columns: minmax(0, 1fr); gap: 19px; }
+  .watch-side { gap: 13px; }
+  #watch-title { margin: 6px 0 9px; }
+  #watch-full { max-height: none; overflow: visible; flex: auto; }
+  #watch-options { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .watch-links { margin-top: 4px; }
+  .watch-controls { padding-top: 7px; gap: 11px; }
+  #watch-seek { touch-action: pan-y; }
+}
+@media (max-width: 650px) {
+  #gallery .section-head { margin-bottom: 12px; }
+  #gallery-note { margin-bottom: 16px; }
+  #watch { gap: 10px; }
+  #watch-time { display: none; }
+  #watch-play, #watch-expand { min-width: 26px; }
+  #watch-sound { min-width: 117px; font-size: 12px; gap: 5px; height: 34px; }
+  #watch-sound svg { width: 15px; height: 15px; }
+  .watch-controls { gap: 9px; }
+  .watch-arrows { gap: 12px; }
+  .watch-screen { border-radius: 8px; }
+  #watch-options { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .watch-wave svg { stroke-width: 2.8px; }
+  .watch-links .text-link { min-height: 38px; }
+  #watch-queue .watch-bar { margin-bottom: 6px; }
+  #watch-surface .circle { width: 44px; height: 44px; }
+}

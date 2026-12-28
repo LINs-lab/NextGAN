@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060d15">
+  <meta name="description" content="NextGAN and NextGAN2.0 learn scalar potentials and vector fields for one-step image generation and few-step video generation with sound.">
+  <title>NextGAN &amp; NextGAN2.0 — Image, video and audio generation</title>
+  <link rel="canonical" href="https://lins-lab.github.io/NextGAN/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NextGAN &amp; NextGAN2.0">
+  <meta property="og:description" content="NextGAN and NextGAN2.0 learn scalar potentials and vector fields for one-step image generation and few-step video generation with sound.">
+  <meta property="og:url" content="https://lins-lab.github.io/NextGAN/">
+  <meta property="og:image" content="https://lins-lab.github.io/NextGAN/assets/film/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="data.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="scores.js" defer></script>
+  <script src="js/shared.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="audio-levels.js" defer></script>
+  <script src="js/watch.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/dialog.js" defer></script>
+  <script src="assets/film/captions.js" defer></script>
+  <script src="js/film.js" defer></script>
+  <script src="js/comparison.js" defer></script>
+  <script src="probe-data.js" defer></script>
+  <script src="js/probe.js" defer></script>
+  <script src="js/methods.js" defer></script>
+  <script src="js/results.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="brand-icon" viewBox="0 0 44 36">
+      <path d="M2 32 9 8Q11 1 16 8L29 26Q32 30 34 24L40 3 M6 33 12 13Q12.5 10 15 14L26 30Q33 39 37 28L43 8 M1 22 6 6Q10 -4 18 4L31 22 36 3" stroke-width="2.12"/>
+    </symbol>
+    <symbol id="github-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.26 3.39.97.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.06 11.06 0 0 1 5.83 0c2.21-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.78.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.15v3.2c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2.5h9l5 5V21a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1ZM13 3v6h6M8 13h7M8 17h5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5q0-1.2 1.3-.6L20 11.3q1 .7 0 1.4L7.3 20.1q-1.3.6-1.3-.6Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM17 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M9 4 4 9l5 5M4 9h9a6 6 0 1 1 0 12h-2"/></symbol>
+  </svg>
+  <a class="skip" href="#gallery">Skip to showcase</a>
+  <header class="site-header">
+    <div class="wrap head-row">
+      <a class="brand" aria-label="NextGAN home" href="#top"><svg><use href="#brand-icon"/></svg></a>
+      <nav class="site-nav" aria-label="Sections" id="sections">
+        <a href="#research">Method</a><a href="#gallery">Showcase</a><a href="#compare">Compare</a><a href="#results">Results</a><a href="#papers">Papers</a>
+      </nav>
+      <div class="resource-links" role="group" aria-label="Project resources">
+        <a class="git-link" href="https://github.com/LINs-lab/NextGAN" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github-icon"/></svg>GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="git-link" href="https://huggingface.co/LINs-lab/NextGAN" target="_blank" rel="noopener">Hugging Face<svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <video id="feature-video" poster="assets/nextgan2/h3-fl2va-g5000-demo17/11.jpg" muted loop playsinline preload="auto" aria-label="A generated video from NextGAN2.0"></video>
+      </div>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-content">
+          <h1 id="hero-title">NextGAN</h1>
+          <p>One‑step image generation.<br>Few‑step video with synchronized audio.</p>
+          <div class="actions">
+            <a class="btn primary" id="watch-overview" href="assets/film/nextgan.mp4" aria-haspopup="dialog" aria-controls="demo-dialog">
+              <svg aria-hidden="true"><use href="#play"/></svg>Watch video <span>1:54</span>
+            </a>
+            <a class="method-link" href="#research" data-jump-series="both">How it works <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-footer">
+          <span id="feature-title" class="sr-only"></span>
+          <div class="feature-tools">
+            <button id="feature-motion" class="circle" aria-label="Pause background video"><svg><use href="#pause"/></svg></button>
+            <button id="feature-audio" class="circle" aria-label="Unmute video" aria-pressed="false"><svg><use href="#muted"/></svg></button>
+            <button id="feature-open" class="circle" aria-label="Enlarge featured sample" title="Enlarge featured sample"><svg><use href="#expand"/></svg></button>
+          </div>
+          <div id="feature-picks" class="feature-picks" role="group" aria-label="Featured videos"></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="research">
+      <div class="section-head">
+        <h2>One game, two fields</h2>
+        <div class="switch" role="group" aria-label="Method view">
+          <button data-series="both" aria-pressed="true">Training</button>
+          <button data-series="nextgan" aria-pressed="false">NextGAN</button>
+          <button data-series="nextgan2" aria-pressed="false">NextGAN2.0</button>
+        </div>
+      </div>
+      <div id="training">
+        <div class="lesson">
+          <div class="field-stage">
+            <video id="fields" muted playsinline preload="none" aria-label="Eight rounds of critic fitting and generator updates. Generated points are orange. Blue rings are real samples."></video>
+            <div class="transport">
+              <button class="circle" id="field-play" aria-label="Play training"><svg><use href="#play"/></svg></button>
+              <input type="range" id="field-progress" min="0" max="26.6" step="0.01" value="0" aria-label="Seek training animation">
+              <button class="speed" id="speed" title="Change playback speed" aria-label="Playback speed 1×">1×</button>
+              <button class="circle" id="expand-field" title="Enlarge animation" aria-label="Enlarge animation"><svg><use href="#expand"/></svg></button>
+            </div>
+          </div>
+          <div class="lesson-notes">
+            <div class="chapters" role="group" aria-label="Pause on a training phase">
+              <button data-phase="critic" title="Pause on the critic update" aria-pressed="true" aria-controls="fields">
+                <svg class="cue" viewBox="0 0 38 38" aria-hidden="true"><path d="M5 29 32 10m-9-1 10 0-2 10" stroke="#ff9585"/><path d="M5 29 27 26m-6-5 7 5-5 6"/></svg>
+                <span><strong>Critic update</strong>Samples stay fixed. NextGAN predicts displacement with the gradient of a scalar potential. NextGAN2.0 predicts the vector directly.</span>
+              </button>
+              <button data-phase="generator" title="Pause on the generator update" aria-pressed="false" aria-controls="fields">
+                <svg class="cue" viewBox="0 0 38 38" aria-hidden="true"><path d="M4 9Q11 8 17 18T33 27" stroke-dasharray="2 4"/><circle cx="4" cy="9" r="2" fill="currentColor"/><circle cx="16" cy="17" r="3" fill="currentColor"/><circle cx="32" cy="27" r="4"/></svg>
+                <span><strong>Generator update</strong>The field stays fixed as samples move. NextGAN raises the potential at generated points. NextGAN2.0 differentiates the full payoff.</span>
+              </button>
+            </div>
+            <div class="study-controls">
+              <div id="rounds" role="group" aria-label="Choose training round"></div>
+              <button id="show-correction" aria-expanded="false" aria-controls="correction">
+                <span>Explore the round 3 correction</span><span aria-hidden="true" class="opener"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="note" id="phase" hidden></p>
+        <div id="correction" hidden>
+          <figure class="probe-figure">
+            <svg id="vector-plot" viewBox="0 0 570 300" role="img" aria-label="NextGAN2.0 prediction and correction">
+              <g id="local-field"></g>
+              <line id="sample-path" stroke="#edf6ff" stroke-opacity=".63" stroke-dasharray="4 6" stroke-width="2"/>
+              <path id="angle-sector"/>
+              <path class="pred" id="prediction"/>
+              <path class="gold" id="addition"/>
+              <path class="violet" id="combined"/>
+              <circle id="generated-end" r="8" fill="#ff9064" stroke="#060d15" stroke-width="2"/>
+              <circle id="real-end" r="8" fill="#060d15" stroke="#9cdbff" stroke-width="3"/>
+              <circle id="query-point" r="7" fill="#fff" stroke="#060d15" stroke-width="2.5"/>
+            </svg>
+            <figcaption><span class="pred">Prediction</span><span class="gold">Correction</span><span class="violet">Full response</span></figcaption>
+          </figure>
+          <div class="probe-text">
+            <h3>What turns the arrow?</h3>
+            <p>Drag the white point along the path from round&nbsp;3 to see how the prediction <i>v</i> changes.</p>
+            <div class="alpha-control">
+              <label for="alpha">α <output id="position" for="alpha"></output></label>
+              <button class="text-link" id="reset-alpha"><svg><use href="#back"/></svg>Reset</button>
+            </div>
+            <input id="alpha" type="range" min="0" max="100" value="53" step="1">
+            <div class="alpha-ends"><span>Generated</span><span>Real</span></div>
+            <div class="response-math" aria-label="Full response equals prediction minus one minus alpha times the transposed input Jacobian applied to the residual">
+              <span class="violet">−∇<sub>xₚ</sub> j</span> = <span class="pred">v</span> <span class="gold">− (1 − α) Dvᵀ (Δ − v)</span>
+            </div>
+            <p class="reading" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </div>
+        <details class="objective">
+          <summary>From W₂ to the shared objective <span class="opener" aria-hidden="true"></span></summary>
+          <div class="theory">
+            <p>How little kinetic energy does it take to move the generated distribution to the real one? This is the question behind the <a href="https://doi.org/10.1007/s002110050002">dynamic formulation of W₂</a>.</p>
+            <p>Following <a href="https://arxiv.org/abs/2210.02747">Flow Matching</a>, we prescribe a straight path between generated and real features. Its velocity Δ gives us a target for the critic. We sample α uniformly from 0 to 1 and show the critic only the position x<sub>α</sub>.</p>
+            <div class="equations">
+              <math display="block" aria-label="Delta equals real features minus generated features"><mi>Δ</mi><mo>=</mo><msub><mi>x</mi><mi>r</mi></msub><mo>−</mo><msub><mi>x</mi><mi>p</mi></msub><mo>,</mo><mspace width="0.6em"/><msub><mi>x</mi><mi>α</mi></msub><mo>=</mo><msub><mi>x</mi><mi>p</mi></msub><mo>+</mo><mi>α</mi><mi>Δ</mi></math>
+              <math display="block" aria-label="Minimize over the generator and maximize over critic fields the expected alignment minus field energy"><munder><mo>min</mo><mi>θ</mi></munder><munder><mo>sup</mo><mrow><mi>a</mi><mo>∈</mo><mi>𝒞</mi></mrow></munder><mi>𝔼</mi><mo>[</mo><mi>a</mi><msup><mrow><mo>(</mo><msub><mi>x</mi><mi>α</mi></msub><mo>)</mo></mrow><mi>⊤</mi></msup><mi>Δ</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>‖</mo><mi>a</mi><mo>(</mo><msub><mi>x</mi><mi>α</mi></msub><mo>)</mo><msup><mo>‖</mo><mn>2</mn></msup><mo>]</mo></math>
+            </div>
+            <p>With the generator fixed, minimizing squared prediction error maximizes this payoff. The choice of a straight path and a time-independent field gives a discrepancy inspired by W₂. At inference, only the generator runs.</p>
+          </div>
+        </details>
+      </div>
+      <article id="paper-figure" hidden>
+        <p class="lead" id="figure-text"></p>
+        <a id="figure-link" target="_blank" rel="noopener" title="Open full-size paper figure"><img id="method-image" alt=""></a>
+      </article>
+    </section>
+    <section class="wrap section gallery" id="gallery">
+      <div class="section-head">
+        <h2>Showcase</h2>
+        <div class="switch" role="group" aria-label="Showcase collection">
+          <button aria-pressed="true" aria-controls="watch" data-collection="watch">Spotlight</button>
+          <button aria-pressed="false" aria-controls="gallery-grid" data-collection="community">All 20</button>
+          <button aria-pressed="false" aria-controls="gallery-grid" data-collection="studio">More samples</button>
+        </div>
+      </div>
+      <p id="gallery-note" class="aside" aria-live="polite"></p>
+      <div id="watch" hidden aria-label="Community video player" role="region">
+        <div class="watch-stage">
+          <div class="watch-screen">
+            <video id="watch-film" muted playsinline preload="none" aria-label="Generated clip"></video>
+            <button id="watch-surface" aria-label="Play"><span class="circle"><svg><use href="#play"/></svg></span></button>
+          </div>
+          <div class="watch-controls">
+            <button id="watch-play" aria-label="Play"><svg><use href="#play"/></svg></button>
+            <button id="watch-sound"><svg><use href="#sound"/></svg><span>Play with sound</span></button>
+            <div class="watch-wave">
+              <svg aria-hidden="true" viewBox="0 0 640 40" preserveAspectRatio="none">
+                <defs><clipPath id="heard"><rect width="0" height="40"/></clipPath></defs>
+                <path id="amplitude"></path>
+                <use href="#amplitude" clip-path="url(#heard)"/>
+              </svg>
+              <input id="watch-seek" type="range" min="0" max="1000" value="0" aria-label="Seek in the original audio and video">
+            </div>
+            <span id="watch-time">0.0 / 5.2 s</span>
+            <button id="watch-expand" aria-label="Full screen" title="Full screen"><svg><use href="#expand"/></svg></button>
+          </div>
+        </div>
+        <div class="watch-side">
+          <div class="watch-info">
+            <div class="watch-bar">
+              <div class="watch-count"><span id="watch-index"></span><span id="watch-cue"></span></div>
+              <div class="watch-arrows">
+                <button id="watch-prev" aria-label="Previous clip" title="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <button id="watch-next" aria-label="Next clip" title="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+            <h3 id="watch-title"></h3>
+            <p id="watch-excerpt"></p>
+            <div class="watch-links">
+              <button class="text-link" id="watch-details" aria-expanded="false" aria-controls="watch-full">Full prompt <svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+              <a class="text-link" id="watch-download" download>Download <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
+          </div>
+          <div id="watch-full" hidden tabindex="0" aria-label="Full prompt and source">
+            <div id="watch-prompt"></div>
+            <button class="text-link" id="watch-original" aria-expanded="false">Show exact input</button>
+            <p id="watch-raw" hidden></p>
+            <p id="watch-settings"></p>
+            <div id="watch-credit"></div>
+          </div>
+          <div id="watch-queue">
+            <div class="watch-bar">
+              <h4>Up next</h4>
+              <button id="watch-auto" role="switch" aria-checked="true">Auto-advance <span aria-hidden="true"></span></button>
+            </div>
+            <div id="watch-options"></div>
+          </div>
+        </div>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+    <section class="wrap section" id="compare">
+      <div class="section-head">
+        <h2>Compare</h2>
+        <div class="switch" role="group" aria-label="Comparison model">
+          <button data-compare="nextgan" aria-pressed="true">Wan2.1 · 14B</button>
+          <button data-compare="nextgan2" aria-pressed="false">MiniMax-H3</button>
+        </div>
+      </div>
+      <div class="compare-context">
+        <p id="compare-info" class="note"></p>
+        <a class="text-link" id="related-scores" href="#results"></a>
+      </div>
+      <div id="compare-grid" class="compare-grid"></div>
+      <div class="compare-tools">
+        <div class="transport">
+          <button id="play-all" class="btn primary">Play all</button>
+          <button class="circle" id="restart-all" aria-label="Restart comparison" title="Restart"><svg><use href="#back"/></svg></button>
+          <input type="range" min="0" max="1000" value="0" id="compare-progress" aria-label="Seek all videos">
+          <span class="elapsed" id="compare-time"></span>
+        </div>
+        <div id="scene-options" class="scene-options" role="group" aria-label="Comparison clips"></div>
+      </div>
+    </section>
+    <section class="wrap section" id="results">
+      <div class="section-head">
+        <h2>Results</h2>
+        <div class="switch" role="group" aria-label="Benchmark">
+          <button data-benchmark="image" aria-pressed="true">ImageNet-256</button>
+          <button data-benchmark="wan" aria-pressed="false">Wan2.1</button>
+          <button data-benchmark="h3" aria-pressed="false">MiniMax-H3</button>
+        </div>
+      </div>
+      <div id="metrics"></div>
+    </section>
+    <section class="wrap section" id="papers">
+      <div class="section-head"><h2>Papers</h2></div>
+      <div class="paper-list">
+        <article>
+          <h3>NextGAN</h3>
+          <p>Towards Simple and Scalable GAN Training for Image and Video Generation</p>
+          <p class="note">Xinhao Lou, Dongye Xie, Peng Sun, Chenyi Zhuang, Kaicheng Yu, Tao Lin</p>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2611.06270" target="_blank" rel="noopener">arXiv <svg><use href="#external"/></svg></a>
+          <a href="https://arxiv.org/pdf/2611.06270" target="_blank" rel="noopener">PDF <svg><use href="#external"/></svg></a>
+          <button id="cite" aria-expanded="false" aria-controls="citation">BibTeX</button></div>
+        </article>
+        <article>
+          <h3>NextGAN2.0</h3>
+          <p>Witness Representations and Updates for Large-Scale Few-Step Generation</p>
+          <p class="note">Manuscript in preparation</p>
+          <div class="paper-links"><a href="#research" data-jump-series="nextgan2">View method ↑</a></div>
+        </article>
+      </div>
+      <div id="citation" hidden>
+        <button id="copy" class="text-link" aria-live="polite">Copy BibTeX</button>
+        <pre><code>@article{lou2026nextgan,
+  title={NextGAN: Towards Simple and Scalable GAN Training for Image and Video Generation},
+  author={Lou, Xinhao and Xie, Dongye and Sun, Peng and Zhuang, Chenyi and Yu, Kaicheng and Lin, Tao},
+  journal={arXiv preprint arXiv:2611.06270},
+  year={2026},
+  url={https://arxiv.org/abs/2611.06270}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>NextGAN &amp; NextGAN2.0</span><a href="#top">Back to top ↑</a></footer>
+  <dialog id="demo-dialog" aria-labelledby="demo-title">
+    <div class="dialog-tools"><button class="dialog-close" aria-label="Close demo">×</button></div>
+    <div id="film-view" hidden>
+      <div class="film-head">
+        <h2 id="film-title">One game, two fields</h2>
+        <label>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 12h3m3 0h6M6 16h7m3 0h2"/></svg>
+          <select id="film-language" aria-label="Subtitles">
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
+      </div>
+      <div id="film-screen">
+        <div class="film-picture">
+          <video id="film-player" playsinline preload="none" aria-label="NextGAN and NextGAN2.0 research video"></video>
+          <button id="film-start" aria-label="Start the overview" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
+        </div>
+        <div class="transport">
+          <button id="film-toggle" class="circle" aria-label="Play video"><svg><use href="#play"/></svg></button>
+          <input id="film-seek" type="range" min="0" max="114" step="0.1" value="0" aria-label="Video position">
+          <span id="film-time">0:00 / 1:54</span>
+          <button id="film-speed" aria-label="Playback speed">1×</button>
+          <button id="film-mute" class="circle" aria-label="Mute video"><svg><use href="#sound"/></svg></button>
+          <button id="film-full" class="circle" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+        </div>
+        <p id="film-caption" dir="auto"></p>
+      </div>
+      <nav class="film-chapters" aria-label="Video chapters">
+        <button data-time="0"><time>0:00</time>Overview</button>
+        <button data-time="18"><time>0:18</time>From W₂ to the game</button>
+        <button data-time="47"><time>0:47</time>Two fields</button>
+        <button data-time="64"><time>1:04</time>Why arrows turn</button>
+        <button data-time="84"><time>1:24</time>Results</button>
+      </nav>
+      <div class="film-links">
+        <a class="text-link" id="film-explore" href="#research">Explore training</a>
+        <a id="film-download" href="assets/film/nextgan.mp4" download="NextGAN.mp4">Download MP4</a>
+      </div>
+    </div>
+    <div class="dialog-layout">
+      <video id="demo-video" controls playsinline></video>
+      <div class="dialog-copy">
+        <h2 id="demo-title" class="sr-only"></h2>
+        <div><span id="demo-series"></span> · <span id="demo-meta"></span></div>
+        <a id="demo-download" class="text-link" download>Download</a>
+      </div>
+      <details><summary>Prompt</summary><p id="demo-prompt"></p><p id="prompt-credit"></p></details>
+    </div>
+  </dialog>
+</body>
+</html>

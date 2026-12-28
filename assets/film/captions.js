@@ -1,0 +1,28 @@
+// Start and end frames at 24 fps, followed by English and Chinese.
+window.NEXTGAN_CAPTIONS = [
+  [127, 198, "Four steps generated both video and sound.", "四步生成，画面和声音一同产生。"],
+  [200, 284, "Orange dots are generated features. Blue rings are real ones.", "橙点代表生成特征，蓝圈代表真实特征。"],
+  [288, 357, "First, the critic learns a field.", "第一步，固定样本，让 critic 学习一个场。"],
+  [359, 431, "Then the generator uses it to move the orange dots.", "第二步，固定场，更新生成器，让橙点移动。"],
+  [433, 557, "Take the same cloud on two routes. Wasserstein transport seeks the least kinetic energy.", "同一团点可以走不同的路。W₂ 对应的运输问题要找动能消耗最小的方案。"],
+  [559, 627, "Flow matching starts with a chosen path.", "借用 Flow Matching，先指定一条可以采样的路径。"],
+  [628, 696, "In one unit of time, velocity equals displacement.", "在单位时间内匀速走完直线，速度就等于位移 Δ。"],
+  [698, 777, "Two paths cross here at different times.", "两条路径在不同时刻经过同一个白点。"],
+  [780, 862, "Hide time. One position now has two targets.", "隐藏时间，critic 在同一位置看到两个不同的位移目标。"],
+  [865, 915, "Squared error picks their average.", "两个目标等权，平均向量使平方误差最小。"],
+  [917, 959, "The savings give us the payoff.", "相对零预测减少的损失就是收益 J。"],
+  [961, 1048, "Expand the square. The matching terms cancel.", "展开平方，两个位移平方项抵消。"],
+  [1051, 1127, "The critic raises the payoff. The generator lowers it.", "critic 提高收益，生成器的目标是降低收益。"],
+  [1129, 1232, "Use a potential gradient, or learn velocity directly.", "同一个 a，NextGAN 用势函数梯度 ∇u，NextGAN2.0 直接学习速度 v。"],
+  [1235, 1341, "Hold the samples still. Both critics learn to raise the payoff.", "固定样本。两个 critic 分别调整势函数和速度场，收益 J 随之上升。"],
+  [1345, 1476, "Freeze both fields. One generator raises the potential. The other lowers the full payoff.", "固定场的参数。左边的生成器提高生成点处的平均势函数值，右边的生成器降低完整收益 J。"],
+  [1480, 1535, "Watch one sample in the next round.", "跟着一个橙点进入下一轮，观察向量场再次更新。"],
+  [1538, 1612, "Why not simply follow the predicted arrow?", "那为什么不直接沿着预测箭头走？"],
+  [1615, 1718, "Move the orange dot. Both the target and the critic’s input change.", "轻推橙点。目标位移变了，critic 读取向量的位置也跟着变了。"],
+  [1721, 1823, "The input shift adds a correction. Here, it turns the arrow by 25 degrees.", "对输入这条路径求导，会多出金色校正项。这个例子里，方向偏转了约 25 度。"],
+  [1825, 1918, "At the real endpoint, the input stays fixed. The correction disappears.", "当白点落在真实端，它就不再随橙点移动。校正项随之消失。"],
+  [1921, 2014, "When distributions match, opposite arrows cancel on average.", "两个分布吻合时，经过同一位置的正反向位移在平均后相互抵消。"],
+  [2020, 2092, "At inference, we only need the generator.", "推理时只用生成器。这里两项实验都只调用一次。"],
+  [2094, 2179, "One measures image quality. The other evaluates video.", "左边是图像质量指标，右边是视频综合评分。"],
+  [2188, 2288, "Now compare the same prompt with four calls for each method.", "再看同一条提示词，三种方法都调用四次生成器。"]
+];
