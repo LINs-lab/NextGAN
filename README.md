@@ -7,7 +7,13 @@
 </p>
 
 <p align="center">
-  <a href="assets/readme/nextgan-overview.mp4"><strong>▶ Video overview (1:54)</strong></a> &nbsp;·&nbsp;
+  <a href="https://lins-lab.github.io/NextGAN/"><strong>Project page</strong></a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/LINs-lab/NextGAN-Models"><strong>Hugging Face</strong></a> &nbsp;·&nbsp;
+  <a href="https://lins-lab.github.io/NextGAN/#gallery"><strong>Sample gallery</strong></a> &nbsp;·&nbsp;
+  <a href="https://lins-lab.github.io/NextGAN/#video"><strong>▶ Video overview (1:54)</strong></a>
+</p>
+
+<p align="center">
   <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
   <a href="#results">Results</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
@@ -81,7 +87,7 @@ With prescribed paths and a time-independent field, this payoff defines a discre
 
 **At inference**, we discard the critic. The generator produces samples without integrating the learned velocity field.
 
-[NextGAN Figure 2](assets/readme/nextgan-pipeline.png) · [NextGAN critic](imagenet/methods/nextgan.py#L10-L43) · [NextGAN generator](imagenet/methods/nextgan.py#L45-L50) · [NextGAN2.0 implementation](imagenet/methods/nextgan2.py)
+[Interactive training](https://lins-lab.github.io/NextGAN/#research) · [NextGAN Figure 2](assets/readme/nextgan-pipeline.png) · [NextGAN critic](imagenet/methods/nextgan.py#L10-L43) · [NextGAN generator](imagenet/methods/nextgan.py#L45-L50) · [NextGAN2.0 implementation](imagenet/methods/nextgan2.py)
 
 ## Results
 
@@ -97,7 +103,7 @@ With prescribed paths and a time-independent field, this payoff defines a discre
 | NextGAN | JiT-B | **2.75** | [75K](assets/readme/imagenet-jit-reproduction.csv) | 213.0 | 2.93 |
 | NextGAN2.0 | DiT-XL/1 + VA-VAE | **2.56** | [70K](docs/results/imagenet-shared-alpha.csv) | 303.4 | 3.11 |
 
-[Checkpoint scores](docs/results/README.md#imagenet-checkpoints) · [Ablations](docs/results/README.md#imagenet-ablations)
+[DiT weights](https://huggingface.co/LINs-lab/NextGAN-Models/tree/main/imagenet) · [Checkpoint scores](docs/results/README.md#imagenet-checkpoints) · [Ablations](docs/results/README.md#imagenet-ablations)
 
 ### Wan2.1
 
@@ -150,7 +156,7 @@ With prescribed paths and a time-independent field, this payoff defines a discre
 
 The base model uses 50 steps with two calls per step for guidance. DMD2 results are available only for 1.3B.
 
-[Quality and semantic scores](docs/results/README.md#wan21) · [VBench CSV](docs/results/wan-vbench.csv) · [Code](wan/README.md)
+[Wan adapters](https://huggingface.co/LINs-lab/NextGAN-Models/tree/main/wan) · [Quality and semantic scores](docs/results/README.md#wan21) · [VBench CSV](docs/results/wan-vbench.csv) · [Code](wan/README.md)
 
 ### MiniMax-H3
 
@@ -193,7 +199,7 @@ The base model uses 50 steps with two calls per step for guidance. DMD2 results 
 
 ImageBind measures audio–video similarity and DeSync measures timing error. Both NextGAN2.0 results use the same 5K EMA checkpoint. We selected the two-step intermediate angle of 1.4 on these prompts.
 
-[Video and audio breakdown](docs/results/README.md#minimax-h3) · [H3 CSV](docs/results/h3-videogen-eval.csv) · [Code](h3/README.md)
+[H3 adapters and workflows](https://huggingface.co/LINs-lab/NextGAN-Models/tree/main/h3) · [Video and audio breakdown](docs/results/README.md#minimax-h3) · [H3 CSV](docs/results/h3-videogen-eval.csv) · [Code](h3/README.md)
 
 <a name="getting-started"></a>
 
