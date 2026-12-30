@@ -39,11 +39,11 @@ In each round, the [critic](assets/readme/nextgan-fields.jpg) updates the field 
 
 How much energy does it take to transport the generated feature distribution $P_\theta$ to the real feature distribution $Q$? In the [Benamou–Brenier formulation](https://doi.org/10.1007/s002110050002), half the squared Wasserstein-2 distance is the minimum kinetic energy integrated over time.
 
-$$
+```math
 \tfrac12 W_2^2(P_\theta,Q)
 =\inf_{\rho,b}\ \tfrac12\int_0^1
 \mathbb E_{\rho_t}\lVert b_t(x)\rVert^2\,dt.
-$$
+```
 
 Here $b_t$ is the velocity field that transports mass along a path $\rho_t$ from $P_\theta$ to $Q$. To obtain velocity targets from samples, we choose a simple path whose derivative we can compute directly.
 
@@ -51,12 +51,12 @@ Here $b_t$ is the velocity field that transports mass along a path $\rho_t$ from
 
 We borrow the velocity prediction task from [Flow Matching](https://arxiv.org/abs/2210.02747). A straight path $x_\alpha=(1-\alpha)x_p+\alpha x_r$ from a generated feature $x_p$ to a real feature $x_r$ has a known velocity $\dot x_\alpha=x_r-x_p$. This gives the critic a training target.
 
-$$
+```math
 \mathcal L_D(a)=\tfrac12\mathbb E\big\lVert
 \underbrace{a(x_\alpha)}_{\text{critic prediction}}
 -\underbrace{(x_r-x_p)}_{\text{velocity } \Delta}
 \big\rVert^2.
-$$
+```
 
 We sample $\alpha$ uniformly on $[0,1]$ and give the critic the position $x_\alpha$ while keeping $\alpha$ hidden. The critic learns one field across all interpolation times. In [round 3](assets/readme/nextgan-fields.jpg), the dark arrow is the prediction and the red arrow is the velocity target.
 
@@ -64,7 +64,7 @@ We sample $\alpha$ uniformly on $[0,1]$ and give the critic the position $x_\alp
 
 Expanding the square gives $\mathcal L_D=\tfrac12\mathbb E\lVert\Delta\rVert^2-\mathcal J$. With the generator fixed, the first term is constant. Fitting the critic therefore **maximizes** $\mathcal J$. The generator aims to **minimize** the largest payoff the critic can achieve.
 
-$$
+```math
 \begin{gathered}
 \min_\theta\ \sup_{a\in\mathcal C}\ \mathcal J(P_\theta,Q;a) \\[6pt]
 \mathcal J = \mathbb E\big[\,
@@ -72,7 +72,7 @@ $$
 -\underbrace{\tfrac12\lVert a(x_\alpha)\rVert^2}_{\text{field energy}}
 \,\big]
 \end{gathered}
-$$
+```
 
 With prescribed paths and a time-independent field, this payoff defines a discrepancy inspired by $W_2$. Both papers use it, with different **critic representations** and **generator updates**.
 
